@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5"/>
+<title>الدوائر المنطقية · الجامعة التقنية الوسطى</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@600;700;900&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#020b18;--bg2:#060f22;--c:#00e5ff;--g:#00ff87;--gold:#f59e0b;--or:#ff6b35;--pur:#7c3aed;--bd:rgba(255,255,255,.07)}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{background:var(--bg);color:#e2e8f0;font-family:'Tajawal',sans-serif;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:rgba(0,229,255,.3);border-radius:4px}
+.gbg{background-image:linear-gradient(rgba(0,229,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.025) 1px,transparent 1px);background-size:50px 50px}
+
+/* ===== UNI HEADER ===== */
+.uni{background:linear-gradient(135deg,rgba(0,229,255,.07),rgba(0,255,135,.04));border-bottom:1px solid rgba(0,229,255,.2);padding:10px 20px;text-align:center}
+.uni-n{font-family:'Orbitron',monospace;font-size:clamp(9px,1.5vw,13px);font-weight:700;color:var(--c);letter-spacing:.04em}
+.uni-c{font-size:clamp(9px,1.3vw,12px);color:rgba(255,255,255,.55);margin:2px 0}
+.uni-d{font-size:clamp(9px,1.2vw,11px);color:var(--g)}
+.udiv{width:48px;height:1px;background:linear-gradient(90deg,transparent,var(--c),transparent);margin:4px auto}
+
+/* ===== STUDENTS SCROLL ===== */
+.stu{background:rgba(0,229,255,.03);border-bottom:1px solid var(--bd);padding:6px 0;overflow:hidden;white-space:nowrap}
+.stu-in{display:inline-flex;gap:16px;animation:sc 20s linear infinite}
+.stu-in:hover{animation-play-state:paused}
+@keyframes sc{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:rgba(255,255,255,.45);padding:2px 10px;border:1px solid rgba(0,229,255,.12);border-radius:9999px}
+.chip em{color:var(--c);font-style:normal;font-size:10px}
+
+/* ===== DEVICE BAR ===== */
+.dbar{background:rgba(255,255,255,.02);border-bottom:1px solid var(--bd);padding:5px 16px;display:flex;align-items:center;justify-content:flex-end;gap:6px}
+.dbtn{padding:3px 9px;border-radius:7px;border:1px solid var(--bd);background:transparent;color:rgba(255,255,255,.3);font-size:11px;cursor:pointer;transition:.18s}
+.dbtn.on,.dbtn:hover{border-color:rgba(0,229,255,.35);color:var(--c);background:rgba(0,229,255,.06)}
+
+/* ===== NAV ===== */
+.nav{position:sticky;top:0;z-index:50;background:rgba(6,15,34,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--bd)}
+.navi{max-width:1200px;margin:0 auto;padding:0 14px;display:flex;align-items:center;justify-content:space-between;height:50px;gap:10px}
+.nlogo{font-family:'Orbitron',monospace;font-size:13px;color:var(--c);display:flex;align-items:center;gap:8px}
+.nic{width:31px;height:31px;border-radius:9px;background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.3);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--c)}
+.ntabs{display:flex;gap:1px;overflow-x:auto;scrollbar-width:none}
+.ntabs::-webkit-scrollbar{display:none}
+.nt{padding:7px 13px;border-radius:9px;border:none;background:transparent;color:rgba(255,255,255,.43);font-family:'Tajawal',sans-serif;font-size:13px;cursor:pointer;transition:.18s;white-space:nowrap}
+.nt.on,.nt:hover{background:rgba(0,229,255,.09);color:var(--c)}
+
+/* ===== PAGES ===== */
+.pg{display:none;min-height:calc(100vh - 180px)}.pg.on{display:block}
+.w{max-width:1200px;margin:0 auto;padding:0 14px}
+
+/* ===== HERO ===== */
+.hero{padding:64px 16px 48px;text-align:center;background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(0,229,255,.07),transparent)}
+.hb{display:inline-flex;align-items:center;gap:7px;padding:5px 15px;border:1px solid rgba(0,229,255,.32);background:rgba(0,229,255,.07);border-radius:9999px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--c);margin-bottom:20px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--g);animation:pd 2s ease-in-out infinite}
+@keyframes pd{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:'Orbitron',monospace;font-size:clamp(1.7rem,5vw,3.5rem);font-weight:900;line-height:1.1;margin-bottom:14px}
+.grad{background:linear-gradient(135deg,#00e5ff,#00ff87,#00e5ff);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:ga 4s linear infinite}
+@keyframes ga{0%{background-position:0%}100%{background-position:200%}}
+.hp{max-width:620px;margin:0 auto 28px;color:rgba(255,255,255,.5);font-size:15px;line-height:1.8}
+.hbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.bp{padding:12px 26px;background:linear-gradient(135deg,var(--c),#00b8d4);border:none;border-radius:12px;color:#020b18;font-family:'Tajawal',sans-serif;font-weight:700;font-size:14px;cursor:pointer;transition:.2s}
+.bp:hover{box-shadow:0 0 32px rgba(0,229,255,.5);transform:translateY(-2px)}
+.bs{padding:12px 26px;background:rgba(0,229,255,.07);border:1px solid rgba(0,229,255,.32);border-radius:12px;color:var(--c);font-family:'Tajawal',sans-serif;font-weight:600;font-size:14px;cursor:pointer;transition:.2s}
+.bs:hover{box-shadow:0 0 22px rgba(0,229,255,.28);transform:translateY(-2px)}
+
+/* ===== QUICK CARDS ===== */
+.qcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;padding-bottom:48px}
+.qc{background:rgba(6,15,34,.72);border:1px solid var(--bd);border-radius:16px;padding:20px;cursor:pointer;transition:.22s}
+.qc:hover{border-color:rgba(0,229,255,.2);transform:translateY(-3px);box-shadow:0 14px 36px rgba(0,0,0,.4)}
+.qci{font-size:24px;margin-bottom:9px}.qct{font-family:'Orbitron',monospace;font-size:12px;margin-bottom:5px}.qcd{font-size:12px;color:rgba(255,255,255,.4);line-height:1.5}
+
+/* ===== SECTION HEADER ===== */
+.sh{text-align:center;padding:48px 16px 32px}
+.sb{display:inline-flex;align-items:center;gap:5px;padding:4px 13px;border:1px solid rgba(0,229,255,.28);background:rgba(0,229,255,.05);border-radius:9999px;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--c);margin-bottom:11px}
+.st{font-family:'Orbitron',monospace;font-size:clamp(1.3rem,3.5vw,2.1rem);font-weight:900;color:#fff;margin-bottom:9px}
+.ss{color:rgba(255,255,255,.43);font-size:14px;max-width:540px;margin:0 auto;line-height:1.7}
+
+/* ===== CARD ===== */
+.card{background:rgba(6,15,34,.72);border:1px solid var(--bd);border-radius:17px;backdrop-filter:blur(14px)}
+
+/* ===== THEORY ===== */
+.ctabs,.ltabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.ct,.lt{padding:7px 15px;border-radius:10px;border:1px solid var(--bd);background:rgba(255,255,255,.02);color:rgba(255,255,255,.44);font-family:'Tajawal',sans-serif;font-size:13px;cursor:pointer;transition:.16s}
+.ct.on,.lt.on{border-color:rgba(0,229,255,.38);background:rgba(0,229,255,.07);color:var(--c)}
+.cc,.lc{display:none}.cc.on,.lc.on{display:block}
+.ttl{font-family:'Orbitron',monospace;font-size:15px;color:var(--c);margin-bottom:15px;padding-bottom:10px;border-bottom:1px solid var(--bd)}
+.tb{color:rgba(255,255,255,.76);font-size:14px;line-height:1.9}
+.tb h4{color:var(--g);margin:17px 0 7px;font-size:14px;font-weight:700}
+.fm{font-family:'JetBrains Mono',monospace;background:rgba(0,229,255,.06);border:1px solid rgba(0,229,255,.14);border-radius:9px;padding:12px 15px;margin:10px 0;color:var(--c);font-size:12px;direction:ltr;text-align:left;white-space:pre-wrap;overflow-x:auto}
+.nb{background:rgba(0,255,135,.05);border:1px solid rgba(0,255,135,.18);border-radius:10px;padding:12px 15px;margin:13px 0;color:rgba(0,255,135,.9);font-size:13px;line-height:1.6}
+.wb{background:rgba(255,107,53,.05);border:1px solid rgba(255,107,53,.18);border-radius:10px;padding:12px 15px;margin:13px 0;color:rgba(255,107,53,.9);font-size:13px}
+table.tt{width:100%;border-collapse:collapse;margin:13px 0;font-family:'JetBrains Mono',monospace;font-size:12px;direction:ltr}
+table.tt th{background:rgba(0,229,255,.09);color:var(--c);padding:8px 13px;border:1px solid rgba(0,229,255,.18);text-align:center}
+table.tt td{padding:6px 13px;border:1px solid var(--bd);text-align:center;color:rgba(255,255,255,.65)}
+table.tt td.h{color:var(--g);font-weight:700}table.tt td.l{color:rgba(255,255,255,.22)}
+
+/* ===== INPUTS ===== */
+.inp{width:100%;padding:10px 13px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:11px;color:#fff;font-family:'Tajawal',sans-serif;font-size:14px;outline:none;transition:.2s}
+.inp:focus{border-color:rgba(0,229,255,.38)}
+.im{font-family:'JetBrains Mono',monospace;direction:ltr;text-align:left}
+.sel{padding:9px 12px;background:var(--bg2);border:1px solid var(--bd);border-radius:10px;color:#fff;font-family:'Tajawal',sans-serif;font-size:13px;cursor:pointer}
+.br{padding:10px 20px;background:linear-gradient(135deg,var(--c),#00b8d4);border:none;border-radius:11px;color:#020b18;font-family:'Tajawal',sans-serif;font-weight:700;font-size:14px;cursor:pointer;transition:.2s}
+.br:hover{box-shadow:0 0 20px rgba(0,229,255,.45)}
+
+/* ===== NUMBER CONVERTER ===== */
+.ncg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:14px}
+.ncb{background:rgba(255,255,255,.03);border:1px solid var(--bd);border-radius:11px;padding:13px;cursor:pointer;transition:.18s}
+.ncb:hover{border-color:rgba(0,229,255,.22)}
+.ncl{font-size:10px;color:rgba(255,255,255,.32);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;font-family:'JetBrains Mono',monospace}
+.ncv{font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:700;color:var(--c);word-break:break-all}
+.ncs{font-size:10px;color:rgba(255,255,255,.22);margin-top:3px}
+.stepb{background:rgba(0,0,0,.35);border:1px solid rgba(0,229,255,.1);border-radius:10px;padding:13px;margin-top:12px;font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(255,255,255,.52);direction:ltr;text-align:left;white-space:pre-wrap;max-height:180px;overflow-y:auto}
+
+/* ===== NOTATION HELP ===== */
+.nh{background:rgba(0,229,255,.04);border:1px solid rgba(0,229,255,.14);border-radius:11px;padding:13px 16px;margin-bottom:14px;font-size:13px}
+.nh h4{color:var(--c);margin-bottom:7px;font-family:'Orbitron',monospace;font-size:11px}
+.nhc{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.nhp{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border:1px solid rgba(0,229,255,.2);border-radius:7px;font-family:'JetBrains Mono',monospace;font-size:11px}
+.nhp .s{color:var(--c)}.nhp .m{color:rgba(255,255,255,.42)}
+
+/* ===== TRUTH TABLE (styled) ===== */
+.ttwrap{overflow-x:auto;border-radius:11px;border:1px solid var(--bd)}
+.tts{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:12px}
+.tts th{background:rgba(0,229,255,.1);color:var(--c);padding:8px 13px;border:1px solid rgba(0,229,255,.15);text-align:center;white-space:nowrap}
+.tts td{padding:6px 13px;border:1px solid rgba(255,255,255,.05);text-align:center}
+.tts tr:hover td{background:rgba(0,229,255,.04)}
+.thi{color:var(--g);font-weight:700}.tlo{color:rgba(255,255,255,.22)}
+
+/* ===== CIRCUIT CANVAS ===== */
+.cirwrap{position:relative;overflow:auto;background:#020810;border:1px solid rgba(0,229,255,.18);border-radius:13px;margin-top:12px}
+#cc{display:block;cursor:grab}#cc:active{cursor:grabbing}
+.circtrls{display:flex;gap:7px;margin-bottom:7px;flex-wrap:wrap}
+.cb{padding:6px 13px;border-radius:9px;border:1px solid var(--bd);background:rgba(255,255,255,.02);color:rgba(255,255,255,.45);font-size:12px;cursor:pointer;transition:.16s;font-family:'Tajawal',sans-serif}
+.cb:hover,.cb.on{border-color:rgba(0,229,255,.35);color:var(--c);background:rgba(0,229,255,.07)}
+.ctt{position:fixed;background:rgba(6,15,34,.95);border:1px solid rgba(0,229,255,.3);border-radius:8px;padding:7px 11px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--c);pointer-events:none;display:none;z-index:100}
+
+/* ===== K-MAP ===== */
+.kmcell{width:50px;height:50px;border:1px solid rgba(0,229,255,.2);text-align:center;cursor:pointer;transition:.18s;user-select:none;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700}
+.kmcell.v1{background:rgba(0,229,255,.14);color:var(--c)}
+.kmcell.v0{background:rgba(255,255,255,.02);color:rgba(255,255,255,.22)}
+.kmcell.vx{background:rgba(245,158,11,.1);color:var(--gold)}
+.kmh{font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(255,255,255,.4);padding:4px 8px;text-align:center}
+.kmwrap{overflow-x:auto;padding:6px}
+.kmres{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;color:var(--g);padding:11px 16px;background:rgba(0,255,135,.06);border:1px solid rgba(0,255,135,.2);border-radius:10px;margin-top:10px;direction:ltr;text-align:left}
+
+/* ===== ENCODER/DECODER ===== */
+.iob{background:rgba(0,0,0,.4);border:1px solid var(--bd);border-radius:13px;padding:16px}
+.iot{font-family:'Orbitron',monospace;font-size:12px;color:var(--c);margin-bottom:11px}
+.iopin{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.iopin:last-child{border-bottom:none}
+.pinl{font-family:'JetBrains Mono',monospace;font-size:12px;color:rgba(255,255,255,.58)}
+.pinv{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;cursor:pointer;transition:.18s;border:1px solid var(--bd)}
+.pinv.hi{background:rgba(0,229,255,.2);border-color:rgba(0,229,255,.5);color:var(--c)}
+.pinv.lo{background:rgba(255,255,255,.04);color:rgba(255,255,255,.28)}
+.pinv.ohi{background:rgba(0,255,135,.15);border-color:rgba(0,255,135,.4);color:var(--g);cursor:default}
+.pinv.olo{background:rgba(255,255,255,.02);color:rgba(255,255,255,.14);cursor:default}
+
+/* ===== RESISTOR ===== */
+.rw{width:34px;height:3px;background:rgba(255,255,255,.22);border-radius:2px}
+.rbody{width:108px;height:27px;border-radius:6px;background:rgba(200,170,100,.65);display:flex;align-items:center;justify-content:space-around;padding:0 6px;border:1px solid rgba(255,255,255,.14)}
+.rband{width:9px;height:100%;border-radius:2px;transition:background .22s}
+.rres{font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;color:var(--c);text-align:center;padding:16px;background:rgba(0,229,255,.05);border-radius:11px;border:1px solid rgba(0,229,255,.13);margin-top:9px}
+
+/* ===== GATE SIMULATOR ===== */
+.simsh{background:rgba(2,8,16,.98);border:1px solid rgba(0,229,255,.18);border-radius:17px;overflow:hidden}
+.simbar{display:flex;align-items:center;gap:9px;padding:10px 16px;border-bottom:1px solid var(--bd);flex-wrap:wrap;background:rgba(255,255,255,.01)}
+.siml{font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(255,255,255,.28);letter-spacing:.1em;text-transform:uppercase}
+.gbrow{display:flex;gap:4px;flex-wrap:wrap}
+.gb{padding:5px 11px;border-radius:8px;border:1px solid var(--bd);background:transparent;color:rgba(255,255,255,.38);font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;transition:.15s}
+.gb:hover,.gb.on{border-color:rgba(0,229,255,.4);background:rgba(0,229,255,.07);color:var(--c)}
+.simlyt{display:grid;grid-template-columns:230px 1fr;min-height:380px}
+@media(max-width:640px){.simlyt{grid-template-columns:1fr}}
+.simpa{padding:16px;border-left:1px solid var(--bd);display:flex;flex-direction:column;gap:11px}
+[dir=rtl] .simpa{border-left:none;border-right:1px solid var(--bd)}
+.plab{font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.27);letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.irow{display:flex;align-items:center;justify-content:space-between;padding:3px 0}
+.ilb{font-family:'JetBrains Mono',monospace;font-size:12px;color:rgba(255,255,255,.55)}
+.tog{width:42px;height:22px;border-radius:11px;border:none;background:rgba(255,255,255,.08);cursor:pointer;position:relative;transition:background .18s;flex-shrink:0}
+.tog.on{background:var(--g)}
+.tog::after{content:'';position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:right .18s}
+[dir=rtl] .tog::after{right:auto;left:3px}
+.tog.on::after{right:3px}[dir=rtl] .tog.on::after{left:3px;right:auto}
+.outb{background:rgba(0,0,0,.5);border:1px solid var(--bd);border-radius:11px;padding:14px;text-align:center}
+.onum{font-family:'Orbitron',monospace;font-size:38px;font-weight:900;transition:.22s}
+.onum.hi{color:var(--g);text-shadow:0 0 16px rgba(0,255,135,.55)}
+.onum.lo{color:rgba(255,255,255,.12)}
+.gfm{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--c);padding:8px 11px;background:rgba(0,229,255,.04);border-radius:9px;border:1px solid rgba(0,229,255,.1)}
+.rbtn{padding:10px;background:linear-gradient(135deg,var(--c),#00b8d4);border:none;border-radius:11px;color:#020b18;font-family:'Tajawal',sans-serif;font-weight:700;font-size:13px;cursor:pointer;width:100%;transition:.2s}
+.rbtn:hover{box-shadow:0 0 20px rgba(0,229,255,.45)}
+#gs{width:100%;height:380px;display:block;background:#020810}
+
+/* ===== EXAM ===== */
+.dgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+@media(max-width:480px){.dgrid{grid-template-columns:1fr}}
+.dc{padding:17px;border-radius:14px;border:1px solid var(--bd);background:rgba(255,255,255,.02);cursor:pointer;transition:.2s;text-align:right}
+.dc:hover{transform:translateY(-2px)}
+.dc .dn{font-family:'Orbitron',monospace;font-size:13px;font-weight:700;margin-bottom:5px}
+.dc .dd{font-size:12px;color:rgba(255,255,255,.37);line-height:1.5}
+.dc.e{border-color:rgba(0,255,135,.22)}.dc.e:hover{border-color:var(--g)}.dc.e .dn{color:var(--g)}
+.dc.m{border-color:rgba(0,229,255,.22)}.dc.m:hover{border-color:var(--c)}.dc.m .dn{color:var(--c)}
+.dc.h{border-color:rgba(245,158,11,.22)}.dc.h:hover{border-color:var(--gold)}.dc.h .dn{color:var(--gold)}
+.dc.x{border-color:rgba(255,107,53,.22)}.dc.x:hover{border-color:var(--or)}.dc.x .dn{color:var(--or)}
+.qw{display:none}
+.qtop{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+.qi{font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(255,255,255,.36)}
+.tim{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:rgba(255,255,255,.53)}
+.tim.urg{color:var(--or)}
+.prg{height:4px;background:rgba(255,255,255,.07);border-radius:9999px;margin-bottom:18px;overflow:hidden}
+.pb{height:100%;background:linear-gradient(90deg,var(--c),var(--g));border-radius:9999px;transition:width .35s}
+.qtxt{font-size:16px;font-weight:600;color:#fff;line-height:1.6;margin-bottom:20px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{padding:13px 15px;border:1px solid rgba(255,255,255,.07);border-radius:12px;background:rgba(255,255,255,.02);cursor:pointer;font-family:'Tajawal',sans-serif;font-size:14px;color:rgba(255,255,255,.76);text-align:right;transition:.15s}
+.opt:hover:not([disabled]){border-color:rgba(0,229,255,.3);background:rgba(0,229,255,.04)}
+.opt.cor{border-color:var(--g)!important;background:rgba(0,255,135,.07)!important;color:var(--g)!important}
+.opt.wrg{border-color:var(--or)!important;background:rgba(255,107,53,.07)!important;color:var(--or)!important}
+.expl{background:rgba(255,255,255,.02);border:1px solid var(--bd);border-radius:11px;padding:13px 15px;margin-top:13px;font-size:13px;color:rgba(255,255,255,.58);line-height:1.7;display:none}
+.expl.on{display:block}
+.nxb{margin-top:15px;padding:11px 24px;background:linear-gradient(135deg,var(--c),#00b8d4);border:none;border-radius:11px;color:#020b18;font-family:'Tajawal',sans-serif;font-weight:700;font-size:13px;cursor:pointer;display:none}
+.nxb.on{display:inline-flex;align-items:center;gap:6px}
+.rswrap{display:none;text-align:center;padding:42px 20px}.rswrap.on{display:block}
+.rsbig{font-family:'Orbitron',monospace;font-size:55px;font-weight:900;background:linear-gradient(135deg,var(--c),var(--g));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin:11px 0}
+.rsmsg{color:rgba(255,255,255,.43);font-size:15px;margin-bottom:24px}
+
+/* ===== AI CHAT ===== */
+.chatb{border:1px solid rgba(0,229,255,.18);border-radius:17px;overflow:hidden;display:flex;flex-direction:column;height:490px;background:rgba(2,8,24,.92)}
+.chh{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.01)}
+.aic{width:33px;height:33px;border-radius:10px;background:rgba(0,229,255,.09);border:1px solid rgba(0,229,255,.22);display:flex;align-items:center;justify-content:center;font-size:14px}
+.ain{font-family:'Orbitron',monospace;font-size:12px;color:var(--c)}
+.ais{font-size:10px;color:rgba(255,255,255,.3);display:flex;align-items:center;gap:3px;margin-top:1px}
+.dl{width:5px;height:5px;border-radius:50%;background:var(--g);animation:pd 2s infinite}
+.clb{padding:5px 10px;border-radius:7px;border:1px solid var(--bd);background:transparent;color:rgba(255,255,255,.3);font-family:'Tajawal',sans-serif;font-size:11px;cursor:pointer}
+.clb:hover{color:var(--or);border-color:var(--or)}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:11px}
+.msg{max-width:86%}
+.msg.u{align-self:flex-end}.msg.a{align-self:flex-start}
+.bub{padding:10px 14px;font-size:13px;line-height:1.7}
+.msg.u .bub{background:rgba(0,229,255,.11);border:1px solid rgba(0,229,255,.18);border-radius:16px 16px 4px 16px;color:#fff}
+.msg.a .bub{background:rgba(13,27,56,.9);border:1px solid var(--bd);border-radius:4px 16px 16px 16px;color:rgba(255,255,255,.82)}
+[dir=rtl] .msg.u .bub{border-radius:16px 16px 16px 4px}
+[dir=rtl] .msg.a .bub{border-radius:16px 4px 16px 16px}
+.mm{font-size:9px;color:rgba(255,255,255,.22);margin-bottom:3px}
+.tds{display:flex;gap:3px;padding:3px 0}
+.td{width:7px;height:7px;border-radius:50%;background:var(--c);animation:td 1.4s ease-in-out infinite}
+.td:nth-child(2){animation-delay:.2s}.td:nth-child(3){animation-delay:.4s}
+@keyframes td{0%,60%,100%{transform:translateY(0);opacity:.35}30%{transform:translateY(-7px);opacity:1}}
+.sugs{display:flex;gap:5px;padding:8px 14px;border-top:1px solid var(--bd);overflow-x:auto;scrollbar-width:none}
+.sugs::-webkit-scrollbar{display:none}
+.sg{white-space:nowrap;padding:5px 10px;border-radius:17px;border:1px solid rgba(255,255,255,.09);background:transparent;color:rgba(255,255,255,.43);font-family:'Tajawal',sans-serif;font-size:11px;cursor:pointer;transition:.15s}
+.sg:hover{border-color:rgba(0,229,255,.28);color:var(--c)}
+.cinr{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--bd)}
+.ci{flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:10px 13px;color:#fff;font-family:'Tajawal',sans-serif;font-size:13px;outline:none;transition:.18s;resize:none;max-height:68px}
+.ci:focus{border-color:rgba(0,229,255,.35)}
+.snb{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--c),#00b8d4);border:none;color:#020b18;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;transition:.18s;flex-shrink:0}
+.snb:hover{box-shadow:0 0 16px rgba(0,229,255,.45)}
+.snb:disabled{opacity:.35;cursor:not-allowed}
+
+footer{text-align:center;padding:30px 14px;border-top:1px solid var(--bd);color:rgba(255,255,255,.16);font-size:12px;line-height:1.9}
+footer b{color:rgba(255,255,255,.33)}
+
+/* Responsive helpers */
+body.mv .w{padding:0 8px}
+body.mv .simlyt,.body.mv .dgrid{grid-template-columns:1fr}
+body.tv .w{max-width:768px}
+@media(max-width:600px){.simlyt,.ncg{grid-template-columns:1fr}.dgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="gbg">
+
+<!-- UNI HEADER -->
+<div class="uni">
+  <div class="uni-n">🏛 الجامعة التقنية الوسطى</div>
+  <div class="udiv"></div>
+  <div class="uni-c">كلية البوليتكنك للتخصصات الهندسية</div>
+  <div class="uni-d">⚡ قسم تقنيات هندسة الإلكترونيك والذكاء الاصطناعي</div>
+</div>
+
+<!-- STUDENTS -->
+<div class="stu">
+  <div class="stu-in">
+    <div class="chip"><em>👨‍🎓</em>حسن محمد جاسم</div>
+    <div class="chip"><em>👨‍🎓</em>جعفر صبحي عبدالله</div>
+    <div class="chip"><em>👨‍🎓</em>علي نهاد قادر الياس</div>
+    <div class="chip"><em>👩‍🎓</em>فاطمة هيثم فاضل</div>
+    <div class="chip"><em>👩‍🎓</em>رؤى نديم كريم</div>
+    <div class="chip"><em>👩‍🎓</em>رقية احمد كاظم</div>
+    <div class="chip"><em>👨‍🎓</em>حسن محمد جاسم</div>
+    <div class="chip"><em>👨‍🎓</em>جعفر صبحي عبدالله</div>
+    <div class="chip"><em>👨‍🎓</em>علي نهاد قادر الياس</div>
+    <div class="chip"><em>👩‍🎓</em>فاطمة هيثم فاضل</div>
+    <div class="chip"><em>👩‍🎓</em>رؤى نديم كريم</div>
+    <div class="chip"><em>👩‍🎓</em>رقية احمد كاظم</div>
+  </div>
+</div>
+
+<!-- DEVICE BAR -->
+<div class="dbar">
+  <span style="font-size:11px;color:rgba(255,255,255,0.22)">عرض:</span>
+  <button class="dbtn" onclick="setDev('m',this)">📱 موبايل</button>
+  <button class="dbtn" onclick="setDev('t',this)">📟 تابلت</button>
+  <button class="dbtn on" onclick="setDev('d',this)">💻 لابتوب</button>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="navi">
+    <div class="nlogo"><div class="nic">DL</div>Digital Logic</div>
+    <div class="ntabs">
+      <button class="nt on" onclick="go('home')">🏠</button>
+      <button class="nt" onclick="go('theory')">📘 النظري</button>
+      <button class="nt" onclick="go('lab')">🔬 المختبر</button>
+      <button class="nt" onclick="go('exam')">📝 الامتحان</button>
+      <button class="nt" onclick="go('ai')">🤖 AI</button>
+    </div>
+  </div>
+</nav>
+
+<!-- =================== HOME =================== -->
+<div id="pg-home" class="pg on">
+  <div class="hero">
+    <div class="hb"><span class="dot"></span>الدوائر المنطقية · Digital Logic · 2025-2026</div>
+    <h1>الدوائر المنطقية<br><span class="grad">Digital Logic</span></h1>
+    <p class="hp">أنظمة الأعداد، البوابات المنطقية، جبر بول، خرائط كارنو، الدوائر التوليفية — مع محاكاة تفاعلية ورسم الدوائر مع تدفق التيار الكهربائي المتحرك</p>
+    <div class="hbtns">
+      <button class="bp" onclick="go('theory')">📖 ابدأ الدراسة</button>
+      <button class="bs" onclick="goL('nc')">🔢 تحويل الأنظمة</button>
+      <button class="bs" onclick="goL('bs')">⚡ المحلل البولي</button>
+      <button class="bs" onclick="go('exam')">📝 الامتحان</button>
+    </div>
+  </div>
+  <div class="w" style="padding-bottom:48px">
+    <div class="qcg">
+      <div class="qc" onclick="go('theory')"><div class="qci">📘</div><div class="qct" style="color:var(--c)">النظري</div><div class="qcd">7 فصول: أنظمة الأعداد→الدوائر التتابعية</div></div>
+      <div class="qc" onclick="goL('nc')"><div class="qci">🔢</div><div class="qct" style="color:var(--g)">تحويل الأنظمة</div><div class="qcd">Bin↔Dec↔Oct↔Hex↔BCD↔Gray مع شرح الخطوات</div></div>
+      <div class="qc" onclick="goL('bs')"><div class="qci">⚡</div><div class="qct" style="color:var(--gold)">المحلل البولي</div><div class="qcd">معادلة → جدول الحقيقة → K-Map → دائرة متحركة</div></div>
+      <div class="qc" onclick="goL('km')"><div class="qci">🗺</div><div class="qct" style="color:var(--or)">خارطة كارنو</div><div class="qcd">K-Map تفاعلية 2-4 متغيرات مع التبسيط التلقائي</div></div>
+      <div class="qc" onclick="goL('cd')"><div class="qci">🔌</div><div class="qct" style="color:var(--pur)">Enc / Dec</div><div class="qcd">محاكاة Encoder وDecoder مع رسم متحرك</div></div>
+      <div class="qc" onclick="goL('gs')"><div class="qci">🔬</div><div class="qct" style="color:var(--c)">محاكي البوابات</div><div class="qcd">إشارات متحركة مع شرح جدول الحقيقة</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== THEORY =================== -->
+<div id="pg-theory" class="pg">
+  <div class="sh"><div class="sb">📘 النظري</div><div class="st">محتوى المادة النظري</div><div class="ss">من ملزمة م.م. ريم إبراهيم محمد — قسم EAI — 2025-2026</div></div>
+  <div class="w" style="padding-bottom:50px">
+    <div class="ctabs">
+      <button class="ct on" onclick="shC('c1',this)">أنظمة الأعداد</button>
+      <button class="ct" onclick="shC('c2',this)">تحويل الأعداد</button>
+      <button class="ct" onclick="shC('c3',this)">العمليات الحسابية</button>
+      <button class="ct" onclick="shC('c4',this)">البوابات المنطقية</button>
+      <button class="ct" onclick="shC('c5',this)">جبر بول</button>
+      <button class="ct" onclick="shC('c6',this)">خرائط كارنو</button>
+      <button class="ct" onclick="shC('c7',this)">الدوائر التوليفية</button>
+    </div>
+    <div class="card" style="padding:26px">
+      <div id="c1" class="cc on">
+        <div class="ttl">Chapter 1: Number Systems</div>
+        <div class="tb">
+          <h4>النظام العشري — أساس 10</h4>
+          <div class="fm">(453)₁₀ = 4×10² + 5×10¹ + 3×10⁰ = 400+50+3</div>
+          <h4>النظام الثنائي — أساس 2</h4>
+          <div class="fm">(11010.11)₂ = 2⁴+2³+2¹+2⁻¹+2⁻² = 16+8+2+0.5+0.25 = (26.75)₁₀
+بـ n بت: 2ⁿ قيمة | أكبر رقم = 2ⁿ - 1</div>
+          <h4>الثماني (Octal) — أساس 8 | السادس عشر (Hex) — أساس 16</h4>
+          <div class="fm">Octal: 0-7  | كل 3 بتات = رقم ثماني
+Hex:   0-F  | كل 4 بتات = رقم Hex  |  A=10 B=11 C=12 D=13 E=14 F=15</div>
+          <h4>BCD (8421) — رمز موزون</h4>
+          <div class="fm">كل رقم عشري = 4 بتات مستقلة
+25 → 2=(0010) 5=(0101) → BCD = 0010 0101</div>
+          <h4>Gray Code — رمز غير موزون</h4>
+          <div class="fm">Dec:   0    1    2    3    4    5    6    7
+Binary:000  001  010  011  100  101  110  111
+Gray:  000  001  011  010  110  111  101  100
+الميزة: بتة واحدة فقط تتغير بين قيمتين متتاليتين</div>
+          <h4>Excess-3 — رمز غير موزون</h4>
+          <div class="fm">أضف 0011 لكل رقم BCD:
+5 → BCD=0101 → 0101+0011 = 1000 (Excess-3 للرقم 5)</div>
+          <div class="nb">📌 الرموز الموزونة: 8421 BCD | الغير موزونة: Gray, Excess-3, 2421, 5211</div>
+        </div>
+      </div>
+      <div id="c2" class="cc">
+        <div class="ttl">Chapter 1.2: Number Conversion</div>
+        <div class="tb">
+          <h4>عشري → ثنائي: القسمة المتكررة</h4>
+          <div class="fm">45 ÷ 2 = 22 R 1  ← LSB (الأقل أهمية)
+22 ÷ 2 = 11 R 0
+11 ÷ 2 = 5  R 1
+5  ÷ 2 = 2  R 1
+2  ÷ 2 = 1  R 0
+1  ÷ 2 = 0  R 1  ← MSB (الأكثر أهمية)
+∴ (45)₁₀ = (101101)₂    اقرأ من الأسفل للأعلى</div>
+          <h4>ثنائي → ثماني: مجموعات 3 بتات</h4>
+          <div class="fm">11010000100 → 011|010|000|100 → 3|2|0|4 → (3204)₈</div>
+          <h4>ثنائي → Hex: مجموعات 4 بتات</h4>
+          <div class="fm">11011010 → 1101|1010 → D|A → (DA)₁₆</div>
+          <h4>Gray → ثنائي</h4>
+          <div class="fm">Gray = 1 1 0 1
+B₃ = 1        ← MSB ثابت
+B₂ = B₃⊕G₂ = 1⊕1 = 0
+B₁ = B₂⊕G₁ = 0⊕0 = 0
+B₀ = B₁⊕G₀ = 0⊕1 = 1
+∴ Binary = 1001</div>
+          <div class="nb">💡 استخدم قسم "تحويل الأنظمة" في المختبر لتحويل أي رقم مع شرح كل خطوة تلقائياً</div>
+        </div>
+      </div>
+      <div id="c3" class="cc">
+        <div class="ttl">Chapter 1.3: Binary Arithmetic</div>
+        <div class="tb">
+          <h4>جدول الجمع الثنائي</h4>
+          <table class="tt"><tr><th>A</th><th>B</th><th>S</th><th>C(حمل)</th></tr>
+          <tr><td class="l">0</td><td class="l">0</td><td class="l">0</td><td class="l">0</td></tr>
+          <tr><td class="l">0</td><td class="h">1</td><td class="h">1</td><td class="l">0</td></tr>
+          <tr><td class="h">1</td><td class="l">0</td><td class="h">1</td><td class="l">0</td></tr>
+          <tr><td class="h">1</td><td class="h">1</td><td class="l">0</td><td class="h">1</td></tr></table>
+          <div class="fm">مثال: 1011 + 0111 = 10010  (أي 11+7=18)</div>
+          <h4>المتمم الثنائي 2's Complement — للأعداد السالبة</h4>
+          <div class="fm">-5 في نظام 8-بت:
++5    = 00000101
+اعكس = 11111010  (1's complement)
++1    = 11111011  ← هذا هو تمثيل (-5)</div>
+          <div class="nb">💡 طرح A-B = A + (2's complement of B) — يُبسّط دوائر الحاسب</div>
+        </div>
+      </div>
+      <div id="c4" class="cc">
+        <div class="ttl">Chapter 2: Logic Gates</div>
+        <div class="tb">
+          <h4>جدول الحقيقة للبوابات الأساسية</h4>
+          <table class="tt">
+            <tr><th>Gate</th><th>الدالة</th><th>AB=00</th><th>01</th><th>10</th><th>11</th></tr>
+            <tr><td>AND</td><td>A·B</td><td class="l">0</td><td class="l">0</td><td class="l">0</td><td class="h">1</td></tr>
+            <tr><td>OR</td><td>A+B</td><td class="l">0</td><td class="h">1</td><td class="h">1</td><td class="h">1</td></tr>
+            <tr><td>NOT</td><td>A'</td><td colspan="2" class="h">1</td><td colspan="2" class="l">0</td></tr>
+            <tr><td>NAND</td><td>(A·B)'</td><td class="h">1</td><td class="h">1</td><td class="h">1</td><td class="l">0</td></tr>
+            <tr><td>NOR</td><td>(A+B)'</td><td class="h">1</td><td class="l">0</td><td class="l">0</td><td class="l">0</td></tr>
+            <tr><td>XOR</td><td>A⊕B</td><td class="l">0</td><td class="h">1</td><td class="h">1</td><td class="l">0</td></tr>
+            <tr><td>XNOR</td><td>A⊙B</td><td class="h">1</td><td class="l">0</td><td class="l">0</td><td class="h">1</td></tr>
+          </table>
+          <h4>NAND — البوابة العالمية Universal Gate</h4>
+          <div class="fm">NOT A    = NAND(A, A)
+AND(A,B) = NAND(NAND(A,B), NAND(A,B))
+OR(A,B)  = NAND(NAND(A,A), NAND(B,B))
+XOR(A,B) = NAND(NAND(A,NAND(A,B)), NAND(B,NAND(A,B)))</div>
+          <div class="nb">📌 تجربة 1 المختبر: تنفيذ جميع البوابات بـ NAND فقط — توفير في التكلفة والمساحة</div>
+        </div>
+      </div>
+      <div id="c5" class="cc">
+        <div class="ttl">Chapter 3: Boolean Algebra</div>
+        <div class="tb">
+          <h4>كيفية كتابة المعادلات البولية ✏️</h4>
+          <div class="nb">
+            <strong>A' أو !A أو ~A</strong> = NOT A (اكتب prime بعد المتغير)<br>
+            <strong>AB أو A·B أو A*B</strong> = AND<br>
+            <strong>A+B</strong> = OR<br>
+            <strong>A^B</strong> = XOR<br>
+            <strong>(A+B)'</strong> = NOR<br>
+            مثال: A'B+AB' (هذه معادلة XOR بصيغة SOP)
+          </div>
+          <h4>القوانين الأساسية</h4>
+          <div class="fm">التبادلية:   A+B=B+A  |  A·B=B·A
+التجميعية:  (A+B)+C=A+(B+C)
+التوزيعية:   A(B+C)=AB+AC  |  A+BC=(A+B)(A+C)
+دي مورغان:  (AB)' = A'+B'  |  (A+B)' = A'B'
+الامتصاص:   A+AB = A  |  A(A+B) = A
+قاعدة:      A+A'B = A+B</div>
+          <h4>قوانين التبسيط السريع</h4>
+          <div class="fm">A+A'=1  | A·A'=0 | A+0=A | A·1=A | A+1=1 | A·0=0 | A+A=A | A·A=A</div>
+          <div class="nb">💡 استخدم المحلل البولي في المختبر لحل أي معادلة وتوليد جدول الحقيقة والدائرة تلقائياً</div>
+        </div>
+      </div>
+      <div id="c6" class="cc">
+        <div class="ttl">Chapter 3: Karnaugh Maps (K-Map)</div>
+        <div class="tb">
+          <h4>قواعد K-Map الأساسية</h4>
+          <div class="fm">1. ضع قيم F في الخلايا
+2. اجمع الـ 1s في مستطيلات بأحجام: 1, 2, 4, 8, 16 (قوى 2 فقط)
+3. أكبر مجموعة → تبسيط أقوى
+4. يمكن التداخل بين المجموعات
+5. الحواف تتصل (الخارطة دائرية/لفافية)
+6. X (don't care) تُعامَل كـ 1 عند الحاجة</div>
+          <h4>K-Map 3 متغيرات — ترتيب الصفوف مهم!</h4>
+          <table class="tt">
+            <tr><th>AB\C</th><th>0</th><th>1</th></tr>
+            <tr><td>00</td><td>m₀</td><td>m₁</td></tr>
+            <tr><td>01</td><td>m₂</td><td>m₃</td></tr>
+            <tr><td>11</td><td>m₆</td><td>m₇</td></tr>
+            <tr><td>10</td><td>m₄</td><td>m₅</td></tr>
+          </table>
+          <div class="wb">⚠️ الترتيب: 00,01,11,10 (ليس 00,01,10,11) — ترتيب Gray لضمان تغيير بتة واحدة فقط</div>
+          <div class="nb">💡 استخدم قسم K-Map في المختبر لبناء الخارطة وتحديد المجموعات تلقائياً</div>
+        </div>
+      </div>
+      <div id="c7" class="cc">
+        <div class="ttl">Chapter 4: Combinational Logic Circuits</div>
+        <div class="tb">
+          <h4>الجامع نصف الكامل (Half Adder)</h4>
+          <div class="fm">S = A ⊕ B    (XOR Gate)
+C = A · B    (AND Gate)</div>
+          <h4>الجامع الكامل (Full Adder)</h4>
+          <div class="fm">S  = A ⊕ B ⊕ Cᵢ          (Carry in)
+Cₒ = A·B + Cᵢ·(A⊕B)    (Carry out)</div>
+          <h4>المقارن (Comparator)</h4>
+          <div class="fm">A>B → G=1  |  A=B → E=1  |  A&lt;B → L=1
+A=B: إذا XOR(A,B)=0 → متساويان</div>
+          <h4>Decoder 2×4</h4>
+          <div class="fm">Y₀=A'B'  Y₁=A'B  Y₂=AB'  Y₃=AB
+واحد مخرج فقط = 1 في كل لحظة</div>
+          <h4>Encoder 4×2</h4>
+          <div class="fm">I₀=1→Y=00 | I₁=1→Y=01 | I₂=1→Y=10 | I₃=1→Y=11</div>
+          <div class="nb">📌 تجربة 4 المختبر: تنفيذ Full Adder بـ NAND وإثبات جدول الحقيقة<br>تجربة 5: تصميم مقارن 2-بت</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== LAB =================== -->
+<div id="pg-lab" class="pg">
+  <div class="sh"><div class="sb">🔬 المختبر</div><div class="st">مختبر الدوائر المنطقية التفاعلي</div><div class="ss">تحويل الأنظمة، محلل بولي، K-Map، Encoder/Decoder، محاكاة البوابات، حاسبة المقاومات</div></div>
+  <div class="w" style="padding-bottom:56px">
+    <div class="ltabs">
+      <button class="lt on" id="lt-nc" onclick="shL('nc',this)">🔢 تحويل الأنظمة</button>
+      <button class="lt" id="lt-bs" onclick="shL('bs',this)">⚡ المحلل البولي</button>
+      <button class="lt" id="lt-km" onclick="shL('km',this)">🗺 خارطة كارنو</button>
+      <button class="lt" id="lt-cd" onclick="shL('cd',this)">🔌 Enc / Dec</button>
+      <button class="lt" id="lt-gs" onclick="shL('gs',this)">🔬 محاكي البوابات</button>
+      <button class="lt" id="lt-rc" onclick="shL('rc',this)">🎨 المقاومات</button>
+    </div>
+
+    <!-- ---- NUMBER CONVERTER ---- -->
+    <div id="lab-nc" class="lc on">
+      <div class="card" style="padding:22px">
+        <h3 style="font-family:'Orbitron',monospace;font-size:14px;color:var(--g);margin-bottom:14px">تحويل أنظمة الأعداد مع شرح الخطوات</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px">
+          <select class="sel" id="ncsys" onchange="ncConv()">
+            <option value="bin">ثنائي (Binary)</option>
+            <option value="dec" selected>عشري (Decimal)</option>
+            <option value="oct">ثماني (Octal)</option>
+            <option value="hex">Hex</option>
+            <option value="bcd">BCD</option>
+            <option value="gray">Gray Code</option>
+          </select>
+          <input class="inp im" id="nci" style="flex:1;min-width:140px" placeholder="أدخل الرقم..." oninput="ncConv()" value="42"/>
+          <button class="br" onclick="ncConv()">تحويل</button>
+        </div>
+        <div class="ncg" id="ncres"></div>
+        <div class="stepb" id="ncsteps"></div>
+      </div>
+    </div>
+
+    <!-- ---- BOOLEAN SOLVER ---- -->
+    <div id="lab-bs" class="lc">
+      <div class="card" style="padding:22px">
+        <h3 style="font-family:'Orbitron',monospace;font-size:14px;color:var(--gold);margin-bottom:13px">⚡ المحلل البولي التفاعلي</h3>
+        <div class="nh">
+          <h4>✏️ دليل الكتابة — كيف تكتب المعادلة</h4>
+          <div class="nhc">
+            <div class="nhp"><span class="s">A'</span><span class="m">= NOT A (prime بعد المتغير)</span></div>
+            <div class="nhp"><span class="s">!A أو ~A</span><span class="m">= NOT A (بديل)</span></div>
+            <div class="nhp"><span class="s">AB أو A·B</span><span class="m">= AND</span></div>
+            <div class="nhp"><span class="s">A+B</span><span class="m">= OR</span></div>
+            <div class="nhp"><span class="s">A^B</span><span class="m">= XOR</span></div>
+            <div class="nhp"><span class="s">(A+B)'</span><span class="m">= NOR</span></div>
+            <div class="nhp"><span class="s">(AB)'</span><span class="m">= NAND</span></div>
+          </div>
+          <div style="margin-top:8px;font-size:12px;color:rgba(255,255,255,0.35)">أمثلة جاهزة: <button class="sg" onclick="setBE(this.textContent)">A'B+AB'</button> <button class="sg" onclick="setBE(this.textContent)">(A+B)(A'+C)</button> <button class="sg" onclick="setBE(this.textContent)">A'B'C+ABC</button> <button class="sg" onclick="setBE(this.textContent)">A'B+BC+A'C</button></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:13px">
+          <input class="inp im" id="bexpr" style="flex:1" placeholder="مثال: A'B+AB'" value="A'B+AB'"/>
+          <button class="br" onclick="solveBool()">⚡ حل</button>
+        </div>
+        <div id="bres" style="display:none">
+          <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px">
+            <button class="cb on" onclick="shBT('tt',this)">جدول الحقيقة</button>
+            <button class="cb" onclick="shBT('km',this)">K-Map</button>
+            <button class="cb" onclick="shBT('cr',this)">رسم الدائرة</button>
+          </div>
+          <div id="btt"><div class="ttwrap" id="bttc"></div></div>
+          <div id="bkm" style="display:none"><div id="bkmc"></div></div>
+          <div id="bcr" style="display:none">
+            <div class="circtrls">
+              <button class="cb on" id="animb" onclick="togAnim()">▶ تشغيل التيار المتحرك</button>
+              <button class="cb" onclick="zoomI()">🔍+</button>
+              <button class="cb" onclick="zoomO()">🔍-</button>
+              <button class="cb" onclick="resetZ()">↺</button>
+              <span style="font-size:11px;color:rgba(255,255,255,0.3);padding:6px 10px">🟢 = HIGH · ⚫ = LOW | انقر واسحب للتحريك</span>
+            </div>
+            <div class="cirwrap" id="cwrap"><canvas id="cc" width="860" height="480"></canvas></div>
+            <div class="ctt" id="ctip"></div>
+          </div>
+          <div style="margin-top:14px;background:rgba(0,255,135,.06);border:1px solid rgba(0,255,135,.18);border-radius:10px;padding:13px 16px">
+            <div style="font-size:10px;color:rgba(255,255,255,.33);margin-bottom:4px;font-family:'JetBrains Mono',monospace">المعادلة</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--g)" id="bparsed"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card" id="ivc" style="padding:18px;margin-top:12px;display:none">
+        <h4 style="font-family:'Orbitron',monospace;font-size:12px;color:var(--c);margin-bottom:11px">قيم المدخلات — انقر لتغيير القيمة وشاهد تدفق التيار</h4>
+        <div id="ivr" style="display:flex;flex-wrap:wrap;gap:9px"></div>
+      </div>
+    </div>
+
+    <!-- ---- K-MAP ---- -->
+    <div id="lab-km" class="lc">
+      <div class="card" style="padding:22px">
+        <h3 style="font-family:'Orbitron',monospace;font-size:14px;color:var(--or);margin-bottom:14px">خارطة كارنو التفاعلية</h3>
+        <div style="display:flex;gap:9px;margin-bottom:16px;flex-wrap:wrap;align-items:center">
+          <select class="sel" id="kmv" onchange="initKM()">
+            <option value="2">2 متغيرات (2×2)</option>
+            <option value="3" selected>3 متغيرات (4×2)</option>
+            <option value="4">4 متغيرات (4×4)</option>
+          </select>
+          <button class="cb" onclick="kmAll(1)">ملء بـ 1</button>
+          <button class="cb" onclick="kmAll(0)">ملء بـ 0</button>
+          <button class="cb" onclick="kmClear()">مسح</button>
+        </div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.38);margin-bottom:7px">انقر على الخلايا: 0 → 1 → X (don't care) → 0</div>
+        <div class="kmwrap" id="kma"></div>
+        <div id="kmres" style="margin-top:10px"></div>
+      </div>
+    </div>
+
+    <!-- ---- ENCODER / DECODER ---- -->
+    <div id="lab-cd" class="lc">
+      <div class="card" style="padding:22px">
+        <h3 style="font-family:'Orbitron',monospace;font-size:14px;color:var(--pur);margin-bottom:14px">Encoder / Decoder التفاعلي</h3>
+        <div style="display:flex;gap:9px;margin-bottom:16px;flex-wrap:wrap;align-items:center">
+          <select class="sel" id="cdt" onchange="initCD()">
+            <option value="d24">Decoder 2-to-4</option>
+            <option value="d38">Decoder 3-to-8</option>
+            <option value="e42">Encoder 4-to-2</option>
+            <option value="e83">Encoder 8-to-3</option>
+            <option value="m41">Multiplexer 4-to-1</option>
+          </select>
+          <div style="font-size:12px;color:rgba(255,255,255,0.4)" id="cddesc"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <div class="iob"><div class="iot">المدخلات</div><div id="cdin"></div></div>
+          <div class="iob"><div class="iot">المخارج</div><div id="cdout"></div></div>
+        </div>
+        <svg id="cdsvg" style="width:100%;height:250px;background:#020810;border-radius:12px;border:1px solid rgba(124,58,237,.2);margin-top:13px"></svg>
+        <div style="margin-top:12px;background:rgba(124,58,237,.06);border:1px solid rgba(124,58,237,.18);border-radius:10px;padding:13px 15px;font-family:'JetBrains Mono',monospace;font-size:12px;color:rgba(255,255,255,.65)" id="cdexpl"></div>
+      </div>
+    </div>
+
+    <!-- ---- GATE SIMULATOR ---- -->
+    <div id="lab-gs" class="lc">
+      <h3 style="font-family:'Orbitron',monospace;font-size:14px;color:var(--c);margin-bottom:13px">محاكي البوابات المنطقية مع الإشارة المتحركة</h3>
+      <div class="simsh">
+        <div class="simbar">
+          <span class="siml">البوابة:</span>
+          <div class="gbrow">
+            <button class="gb on" onclick="SG('AND',this)">AND</button>
+            <button class="gb" onclick="SG('OR',this)">OR</button>
+            <button class="gb" onclick="SG('NOT',this)">NOT</button>
+            <button class="gb" onclick="SG('NAND',this)">NAND</button>
+            <button class="gb" onclick="SG('NOR',this)">NOR</button>
+            <button class="gb" onclick="SG('XOR',this)">XOR</button>
+            <button class="gb" onclick="SG('XNOR',this)">XNOR</button>
+          </div>
+        </div>
+        <div class="simlyt">
+          <div class="simpa">
+            <div>
+              <div class="plab">المدخلات</div>
+              <div class="irow"><span class="ilb">Input A</span><button class="tog" id="tA" onclick="fSim('A')"></button></div>
+              <div class="irow" id="rB"><span class="ilb">Input B</span><button class="tog" id="tB" onclick="fSim('B')"></button></div>
+            </div>
+            <div>
+              <div class="plab">الخرج</div>
+              <div class="outb">
+                <div class="onum lo" id="sOut">0</div>
+                <div style="font-size:11px;color:rgba(255,255,255,.27);margin-top:3px" id="sOL">LOW</div>
+              </div>
+            </div>
+            <div><div class="plab">الدالة</div><div class="gfm" id="sFm">Y = A · B</div></div>
+            <div>
+              <div class="plab">جدول الحقيقة</div>
+              <div class="ttwrap"><table class="tts" id="gTT"></table></div>
+            </div>
+            <button class="rbtn" id="sRb" onclick="sRun()">▶ تشغيل التيار المتحرك</button>
+          </div>
+          <svg id="gs" viewBox="0 0 540 380" style="background:#020810;width:100%;height:380px">
+            <defs>
+              <filter id="gl"><feGaussianBlur stdDeviation="3" result="c"/><feMerge><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <filter id="gl2"><feGaussianBlur stdDeviation="5" result="c"/><feMerge><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <line x1="0" y1="190" x2="540" y2="190" stroke="rgba(0,229,255,.04)" stroke-width="1"/>
+            <!-- A node -->
+            <circle cx="70" cy="142" r="19" fill="rgba(0,229,255,.06)" stroke="rgba(0,229,255,.28)" stroke-width="1.5" id="nA"/>
+            <text x="70" y="138" text-anchor="middle" fill="#00e5ff" font-family="JetBrains Mono" font-size="10" id="tA2">A=0</text>
+            <text x="70" y="151" text-anchor="middle" fill="rgba(255,255,255,.2)" font-family="JetBrains Mono" font-size="8">LOW</text>
+            <!-- B node -->
+            <circle cx="70" cy="238" r="19" fill="rgba(0,229,255,.06)" stroke="rgba(0,229,255,.28)" stroke-width="1.5" id="nB"/>
+            <text x="70" y="234" text-anchor="middle" fill="#00e5ff" font-family="JetBrains Mono" font-size="10" id="tB2">B=0</text>
+            <text x="70" y="247" text-anchor="middle" fill="rgba(255,255,255,.2)" font-family="JetBrains Mono" font-size="8">LOW</text>
+            <!-- Wire A -->
+            <line id="wA" x1="89" y1="142" x2="218" y2="174" stroke="rgba(0,229,255,.2)" stroke-width="2.5" stroke-linecap="round"/>
+            <circle id="pA" r="6" fill="#00e5ff" opacity="0" filter="url(#gl)"><animateMotion id="mA" path="M89,142 L218,174" dur="0.5s" repeatCount="indefinite" begin="indefinite"/></circle>
+            <circle id="pA2e" r="4" fill="#00e5ff" opacity="0" filter="url(#gl)"><animateMotion path="M89,142 L218,174" dur="0.5s" begin="0.25s" repeatCount="indefinite"/></circle>
+            <!-- Wire B -->
+            <line id="wB" x1="89" y1="238" x2="218" y2="206" stroke="rgba(0,229,255,.2)" stroke-width="2.5" stroke-linecap="round"/>
+            <circle id="pB" r="6" fill="#00e5ff" opacity="0" filter="url(#gl)"><animateMotion id="mB" path="M89,238 L218,206" dur="0.5s" repeatCount="indefinite" begin="indefinite"/></circle>
+            <circle id="pB2e" r="4" fill="#00e5ff" opacity="0" filter="url(#gl)"><animateMotion path="M89,238 L218,206" dur="0.5s" begin="0.25s" repeatCount="indefinite"/></circle>
+            <!-- Gate -->
+            <g id="gB" transform="translate(218,170)">
+              <path id="gP" d="M0,0 L55,0 Q85,0 85,30 Q85,60 55,60 L0,60 Z" fill="rgba(0,229,255,.07)" stroke="#00e5ff" stroke-width="2" filter="url(#gl)"/>
+              <text x="42" y="33" text-anchor="middle" fill="#00e5ff" font-family="Orbitron" font-size="12" font-weight="700" id="gLb">AND</text>
+            </g>
+            <!-- Output wire -->
+            <line id="wO" x1="303" y1="200" x2="428" y2="200" stroke="rgba(0,255,135,.18)" stroke-width="2.5" stroke-linecap="round"/>
+            <circle id="pO" r="6" fill="#00ff87" opacity="0" filter="url(#gl2)"><animateMotion id="mO" path="M303,200 L428,200" dur="0.45s" repeatCount="indefinite" begin="indefinite"/></circle>
+            <circle id="pO2e" r="4" fill="#00ff87" opacity="0" filter="url(#gl)"><animateMotion path="M303,200 L428,200" dur="0.45s" begin="0.22s" repeatCount="indefinite"/></circle>
+            <!-- Output node -->
+            <circle cx="452" cy="200" r="24" fill="rgba(0,255,135,.05)" stroke="rgba(0,255,135,.22)" stroke-width="2" id="nO"/>
+            <text x="452" y="195" text-anchor="middle" fill="#00ff87" font-family="Orbitron" font-size="9" id="oT2">OUT</text>
+            <text x="452" y="210" text-anchor="middle" fill="#00ff87" font-family="Orbitron" font-size="20" font-weight="900" id="oV">0</text>
+            <!-- Labels -->
+            <text x="70" y="107" text-anchor="middle" fill="rgba(255,255,255,.18)" font-size="8" font-family="JetBrains Mono">INPUT A</text>
+            <text x="70" y="272" text-anchor="middle" fill="rgba(255,255,255,.18)" font-size="8" font-family="JetBrains Mono">INPUT B</text>
+            <text x="452" y="238" text-anchor="middle" fill="rgba(255,255,255,.18)" font-size="8" font-family="JetBrains Mono">OUTPUT</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---- RESISTOR CALC ---- -->
+    <div id="lab-rc" class="lc">
+      <div class="card" style="padding:22px">
+        <h3 style="font-family:'Orbitron',monospace;font-size:14px;color:var(--g);margin-bottom:14px">🎨 حاسبة المقاومات — Color Code</h3>
+        <p style="color:rgba(255,255,255,.42);font-size:13px;margin-bottom:16px">اختر ألوان الحلقات الأربع لحساب قيمة المقاومة من الورشة الإلكترونية</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;margin-bottom:14px">
+          <div><label style="font-size:10px;color:rgba(255,255,255,.32);display:block;margin-bottom:4px;font-family:'JetBrains Mono',monospace">الحلقة 1</label>
+          <select class="sel" id="r1" onchange="cR()" style="width:100%">
+            <option value="0,#111">أسود — 0</option><option value="1,#5c2200">بني — 1</option>
+            <option value="2,#c00">أحمر — 2</option><option value="3,#e05000">برتقالي — 3</option>
+            <option value="4,#c8a000">أصفر — 4</option><option value="5,#166600" selected>أخضر — 5</option>
+            <option value="6,#0033cc">أزرق — 6</option><option value="7,#550099">بنفسجي — 7</option>
+            <option value="8,#555">رمادي — 8</option><option value="9,#bbb">أبيض — 9</option>
+          </select></div>
+          <div><label style="font-size:10px;color:rgba(255,255,255,.32);display:block;margin-bottom:4px;font-family:'JetBrains Mono',monospace">الحلقة 2</label>
+          <select class="sel" id="r2" onchange="cR()" style="width:100%">
+            <option value="0,#111">أسود — 0</option><option value="1,#5c2200">بني — 1</option>
+            <option value="2,#c00" selected>أحمر — 2</option><option value="3,#e05000">برتقالي — 3</option>
+            <option value="4,#c8a000">أصفر — 4</option><option value="5,#166600">أخضر — 5</option>
+            <option value="6,#0033cc">أزرق — 6</option><option value="7,#550099">بنفسجي — 7</option>
+            <option value="8,#555">رمادي — 8</option><option value="9,#bbb">أبيض — 9</option>
+          </select></div>
+          <div><label style="font-size:10px;color:rgba(255,255,255,.32);display:block;margin-bottom:4px;font-family:'JetBrains Mono',monospace">المضاعف</label>
+          <select class="sel" id="r3" onchange="cR()" style="width:100%">
+            <option value="1,#111">أسود ×1</option><option value="10,#5c2200">بني ×10</option>
+            <option value="100,#c00" selected>أحمر ×100</option><option value="1000,#e05000">برتقالي ×1K</option>
+            <option value="10000,#c8a000">أصفر ×10K</option><option value="100000,#166600">أخضر ×100K</option>
+            <option value="1000000,#0033cc">أزرق ×1M</option>
+            <option value="0.1,#ccc">فضي ×0.1</option><option value="0.01,#d4af37">ذهبي ×0.01</option>
+          </select></div>
+          <div><label style="font-size:10px;color:rgba(255,255,255,.32);display:block;margin-bottom:4px;font-family:'JetBrains Mono',monospace">التفاوت</label>
+          <select class="sel" id="r4" onchange="cR()" style="width:100%">
+            <option value="±1%,#5c2200">بني ±1%</option><option value="±2%,#c00">أحمر ±2%</option>
+            <option value="±0.5%,#166600">أخضر ±0.5%</option><option value="±0.25%,#0033cc">أزرق ±0.25%</option>
+            <option value="±10%,#ccc" selected>فضي ±10%</option><option value="±5%,#d4af37">ذهبي ±5%</option>
+          </select></div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:0;margin:14px 0">
+          <div class="rw"></div>
+          <div class="rbody"><div class="rband" id="rb1"></div><div class="rband" id="rb2"></div><div class="rband" id="rb3"></div><div class="rband" id="rb4"></div></div>
+          <div class="rw"></div>
+        </div>
+        <div class="rres" id="rval">5.2 kΩ</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.32);text-align:center;margin-top:5px" id="rtol">التفاوت: ±10%</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== EXAM =================== -->
+<div id="pg-exam" class="pg">
+  <div class="sh"><div class="sb">📝 الامتحان</div><div class="st">اختبر فهمك</div><div class="ss">أسئلة من الملزمة الرسمية — 4 مستويات تكيفية</div></div>
+  <div class="w" style="max-width:780px;padding-bottom:50px">
+    <div class="card" id="eS" style="padding:34px;text-align:center">
+      <div style="font-size:46px;margin-bottom:13px">🧠</div>
+      <h3 style="font-family:'Orbitron',monospace;font-size:17px;color:var(--c);margin-bottom:7px">اختر المستوى</h3>
+      <p style="color:rgba(255,255,255,.38);margin-bottom:24px;font-size:13px">الأسئلة من ملزمة م.م. ريم إبراهيم محمد 2025-2026</p>
+      <div class="dgrid">
+        <div class="dc e" onclick="startE('e')"><div class="dn">🟢 سهل</div><div class="dd">أنظمة الأعداد والتحويل — 30 ث/سؤال</div></div>
+        <div class="dc m" onclick="startE('m')"><div class="dn">🔵 متوسط</div><div class="dd">البوابات وجبر بول — 45 ث/سؤال</div></div>
+        <div class="dc h" onclick="startE('h')"><div class="dn">🟡 صعب</div><div class="dd">K-Map والدوائر التوليفية — 60 ث/سؤال</div></div>
+        <div class="dc x" onclick="startE('x')"><div class="dn">🔴 خبير</div><div class="dd">تصميم متكامل — 90 ث/سؤال</div></div>
+      </div>
+    </div>
+    <div class="card qw" id="eA" style="padding:26px">
+      <div class="qtop"><div class="qi" id="qI"></div><div class="tim" id="tEl"></div></div>
+      <div class="prg"><div class="pb" id="pB" style="width:0%"></div></div>
+      <div class="qtxt" id="qT"></div>
+      <div class="opts" id="qO"></div>
+      <div class="expl" id="qEx"></div>
+      <button class="nxb" id="nxB" onclick="nextQ()">التالي →</button>
+    </div>
+    <div class="rswrap" id="eR">
+      <div style="font-size:50px;margin-bottom:11px">🏆</div>
+      <div class="rsbig" id="rBig"></div>
+      <div class="rsmsg" id="rMsg"></div>
+      <button class="bp" onclick="resetE()">إعادة الامتحان</button>
+    </div>
+  </div>
+</div>
+
+<!-- =================== AI =================== -->
+<div id="pg-ai" class="pg">
+  <div class="sh"><div class="sb">🤖 AI</div><div class="st">مساعد الدوائر المنطقية</div><div class="ss">Groq LLaMA 3.3 · متخصص في الدوائر المنطقية وأنظمة الأعداد</div></div>
+  <div class="w" style="max-width:760px;padding-bottom:50px">
+    <div class="chatb">
+      <div class="chh">
+        <div style="display:flex;align-items:center;gap:9px">
+          <div class="aic">🤖</div>
+          <div><div class="ain">Digital Logic AI</div><div class="ais"><span class="dl"></span>Groq · متصل</div></div>
+        </div>
+        <button class="clb" onclick="clrC()">🗑 مسح</button>
+      </div>
+      <div class="msgs" id="msgs">
+        <div class="msg a"><div class="mm">🤖 AI</div><div class="bub">مرحباً! أنا مساعدك في الدوائر المنطقية. يمكنني مساعدتك في: أنظمة الأعداد، البوابات المنطقية، جبر بول، خرائط كارنو، والدوائر التوليفية. ما سؤالك؟ 💡</div></div>
+      </div>
+      <div class="sugs">
+        <button class="sg" onclick="sSug(this)">حوّل (1010)₂ للعشري مع الشرح</button>
+        <button class="sg" onclick="sSug(this)">اشرح قانون دي مورغان</button>
+        <button class="sg" onclick="sSug(this)">كيف أبسط F=A'B+AB؟</button>
+        <button class="sg" onclick="sSug(this)">ما الفرق بين Encoder وDecoder؟</button>
+        <button class="sg" onclick="sSug(this)">اشرح K-Map 4 متغيرات خطوة بخطوة</button>
+      </div>
+      <div class="cinr">
+        <textarea class="ci" id="cIn" placeholder="اكتب سؤالك..." rows="1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sMsg()}"></textarea>
+        <button class="snb" id="snB" onclick="sMsg()">➤</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <b>الجامعة التقنية الوسطى</b> · كلية البوليتكنك للتخصصات الهندسية<br>
+  قسم تقنيات هندسة الإلكترونيك والذكاء الاصطناعي · الدوائر المنطقية 2025-2026<br>
+  <span style="color:rgba(255,255,255,.12)">حسن محمد جاسم · جعفر صبحي عبدالله · علي نهاد قادر الياس · فاطمة هيثم فاضل · رؤى نديم كريم · رقية احمد كاظم</span>
+</footer>
+
+<script>
+// ===== NAVIGATION =====
+function go(p){document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.nt').forEach(x=>x.classList.remove('on'));document.getElementById('pg-'+p).classList.add('on');['home','theory','lab','exam','ai'].forEach((n,i)=>{if(n===p)document.querySelectorAll('.nt')[i].classList.add('on');});window.scrollTo({top:0,behavior:'smooth'});}
+function goL(t){go('lab');shL(t,document.getElementById('lt-'+t));}
+function setDev(d,btn){document.body.className='gbg';if(d==='m')document.body.classList.add('mv');if(d==='t')document.body.classList.add('tv');document.querySelectorAll('.dbtn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
+function shC(id,btn){document.querySelectorAll('.cc').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.ct').forEach(x=>x.classList.remove('on'));document.getElementById(id).classList.add('on');btn.classList.add('on');}
+function shL(id,btn){document.querySelectorAll('.lc').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.lt').forEach(x=>x.classList.remove('on'));document.getElementById('lab-'+id).classList.add('on');if(btn)btn.classList.add('on');}
+
+// ===== NUMBER CONVERTER =====
+function ncConv(){
+  const sys=document.getElementById('ncsys').value;
+  const raw=document.getElementById('nci').value.trim().replace(/\s+/g,'');
+  if(!raw)return;
+  let dec=0,steps='';
+  try{
+    if(sys==='bin'){dec=parseInt(raw,2);const r=raw.split('');steps=`ثنائي → عشري:\n${r.map((b,i)=>`${b}×2^${r.length-1-i}=${b*(Math.pow(2,r.length-1-i))}`).join('+\n')} = ${dec}`;}
+    else if(sys==='dec'){
+      dec=parseInt(raw);let tmp=dec,bs=[];
+      steps='عشري → ثنائي (قسمة متكررة):\n';
+      while(tmp>0){bs.unshift(tmp%2);steps+=`${tmp} ÷ 2 = ${Math.floor(tmp/2)} بقية ${tmp%2}\n`;tmp=Math.floor(tmp/2);}
+      steps+=`∴ (${dec})₁₀ = (${bs.join('')||'0'})₂`;
+    }
+    else if(sys==='oct'){dec=parseInt(raw,8);steps=`ثماني → عشري:\n${raw.split('').map((d,i)=>`${d}×8^${raw.length-1-i}`).join(' + ')} = ${dec}`;}
+    else if(sys==='hex'){dec=parseInt(raw,16);steps=`Hex → عشري:\n${raw.toUpperCase().split('').map((d,i)=>`${d}×16^${raw.length-1-i}`).join(' + ')} = ${dec}`;}
+    else if(sys==='bcd'){const g=raw.match(/.{1,4}/g)||[];dec=parseInt(g.map(x=>parseInt(x,2)).join(''),10);steps=`BCD → عشري:\n${g.map(x=>`${x}=${parseInt(x,2)}`).join(' | ')} → ${dec}`;}
+    else if(sys==='gray'){let b='',p=0;for(const c of raw){const bt=p^parseInt(c);b+=bt;p=bt;}dec=parseInt(b,2);steps=`Gray → ثنائي → عشري:\nGray:   ${raw}\nBinary: ${b}\nDec:    ${dec}`;}
+  }catch{dec=0;steps='خطأ في الإدخال';}
+  if(isNaN(dec)){steps='خطأ في الإدخال';dec=0;}
+  const bin=dec.toString(2);
+  const gray=bin.split('').map((b,i,a)=>i===0?b:''+(parseInt(a[i-1])^parseInt(b))).join('');
+  const bcd=dec.toString(10).split('').map(d=>parseInt(d).toString(2).padStart(4,'0')).join(' ');
+  const ex3=dec.toString(10).split('').map(d=>(parseInt(d)+3).toString(2).padStart(4,'0')).join(' ');
+  const items=[
+    {l:'عشري (Decimal)',v:dec,s:'أساس 10'},
+    {l:'ثنائي (Binary)',v:bin,s:'أساس 2'},
+    {l:'ثماني (Octal)',v:dec.toString(8),s:'أساس 8'},
+    {l:'Hex (Base-16)',v:dec.toString(16).toUpperCase(),s:'A=10…F=15'},
+    {l:'BCD (8421)',v:bcd,s:'4 بتات/رقم'},
+    {l:'Gray Code',v:gray,s:'بتة واحدة تتغير'},
+    {l:'Excess-3',v:ex3,s:'BCD+0011'},
+    {l:"8-bit 2's Comp",v:(dec<0?(256+dec):dec).toString(2).padStart(8,'0'),s:'للأعداد السالبة'},
+  ];
+  document.getElementById('ncres').innerHTML=items.map(x=>`<div class="ncb" title="انقر للنسخ" onclick="navigator.clipboard&&navigator.clipboard.writeText('${x.v}')"><div class="ncl">${x.l}</div><div class="ncv">${x.v||'N/A'}</div><div class="ncs">${x.s}</div></div>`).join('');
+  document.getElementById('ncsteps').textContent=steps;
+}
+ncConv();
+
+// ===== BOOLEAN SOLVER =====
+let BAST=null,BVARS=[],BVALS={},BANIM=false,BRAF=null;
+let CS=1,CX=0,CY=0,CD=false,CDX=0,CDY=0;
+let CNODES=[],CWIRES=[],CPARTS=[];
+
+class BP{
+  constructor(e){this.tk=this.lex(e.toUpperCase().replace(/\s+/g,''));this.p=0;}
+  lex(e){const t=[];let i=0;while(i<e.length){const c=e[i];if(/[A-Z]/.test(c)){t.push({tp:'V',v:c});i++;}else if(c==="'"){t.push({tp:'NP'});i++;}else if(c==='~'||c==='!'){t.push({tp:'NN'});i++;}else if(c==='+'){t.push({tp:'OR'});i++;}else if(c==='.'||c==='*'){t.push({tp:'AND'});i++;}else if(c==='('){t.push({tp:'LP'});i++;}else if(c===')'){t.push({tp:'RP'});i++;}else if(c==='^'){t.push({tp:'XOR'});i++;}else i++;}return t;}
+  pk(){return this.tk[this.p];}cs(){return this.tk[this.p++];}
+  parse(){return this.pOR();}
+  pOR(){let l=this.pXOR();while(this.pk()?.tp==='OR'){this.cs();const r=this.pXOR();l={tp:'OR',l,r};}return l;}
+  pXOR(){let l=this.pAND();while(this.pk()?.tp==='XOR'){this.cs();const r=this.pAND();l={tp:'XOR',l,r};}return l;}
+  pAND(){let l=this.pNOT();while(this.pk()&&!['OR','XOR','RP'].includes(this.pk().tp)){if(this.pk()?.tp==='AND')this.cs();const r=this.pNOT();if(!r)break;l={tp:'AND',l,r};}return l;}
+  pNOT(){if(this.pk()?.tp==='NN'){this.cs();return{tp:'NOT',c:this.pP()};}return this.pP();}
+  pP(){const t=this.pk();if(!t)return null;if(t.tp==='V'){this.cs();let n={tp:'VAR',nm:t.v};while(this.pk()?.tp==='NP'){this.cs();n={tp:'NOT',c:n};}return n;}if(t.tp==='LP'){this.cs();const e=this.pOR();if(this.pk()?.tp==='RP')this.cs();if(this.pk()?.tp==='NP'){this.cs();return{tp:'NOT',c:e};}return e;}return null;}
+}
+
+function evB(ast,v){if(!ast)return 0;switch(ast.tp){case'VAR':return(v[ast.nm]??0)?1:0;case'NOT':return evB(ast.c,v)?0:1;case'AND':return evB(ast.l,v)&evB(ast.r,v);case'OR':return evB(ast.l,v)|evB(ast.r,v);case'XOR':return evB(ast.l,v)^evB(ast.r,v);default:return 0;}}
+function getV(ast){const s=new Set();function t(n){if(!n)return;if(n.tp==='VAR')s.add(n.nm);t(n.l);t(n.r);t(n.c);}t(ast);return[...s].sort();}
+
+function setBE(e){document.getElementById('bexpr').value=e;solveBool();}
+
+function solveBool(){
+  const ex=document.getElementById('bexpr').value.trim();if(!ex)return;
+  try{
+    BAST=new BP(ex).parse();BVARS=getV(BAST);
+    if(!BVARS.length||BVARS.length>6){alert('1-6 متغيرات فقط (A-F)');return;}
+    BVARS.forEach(v=>{BVALS[v]=BVALS[v]??0;});
+    document.getElementById('bres').style.display='block';
+    document.getElementById('bparsed').textContent=ex;
+    buildTT();buildBKM();buildCircuit();buildIV();
+    document.getElementById('ivc').style.display='block';
+  }catch(e){alert('خطأ: '+e.message);}
+}
+
+function buildTT(){
+  const n=BVARS.length,rows=1<<n;
+  let h=`<table class="tts"><thead><tr>${BVARS.map(v=>`<th>${v}</th>`).join('')}<th style="background:rgba(0,255,135,0.14);color:var(--g)">F</th></tr></thead><tbody>`;
+  for(let i=0;i<rows;i++){
+    const vv={};BVARS.forEach((v,j)=>{vv[v]=(i>>(n-1-j))&1;});
+    const o=evB(BAST,vv);
+    h+=`<tr>${BVARS.map(v=>`<td class="${vv[v]?'thi':'tlo'}">${vv[v]}</td>`).join('')}<td class="${o?'thi':'tlo'}" style="font-weight:700">${o}</td></tr>`;
+  }
+  h+='</tbody></table>';
+  document.getElementById('bttc').innerHTML=h;
+}
+
+function buildBKM(){
+  const n=BVARS.length;
+  if(n<2||n>4){document.getElementById('bkmc').innerHTML='<div style="padding:14px;color:rgba(255,255,255,0.4);font-size:13px">K-Map متاح لـ 2-4 متغيرات</div>';return;}
+  const rows=1<<n,vals=[];
+  for(let i=0;i<rows;i++){const vv={};BVARS.forEach((v,j)=>{vv[v]=(i>>(n-1-j))&1;});vals.push(evB(BAST,vv));}
+  renderKMstatic(n,vals,'bkmc');
+}
+
+function renderKMstatic(n,vals,cid){
+  let h='<div style="overflow-x:auto"><table style="border-collapse:collapse">';
+  const G4=[0,1,3,2];
+  if(n===2){
+    h+=`<tr><td class="kmh"></td><td class="kmh">B=0</td><td class="kmh">B=1</td></tr>`;
+    [[0,0],[0,1],[1,0],[1,1]].forEach(([a,b])=>{if(b===0)h+=`<tr><td class="kmh">A=${a}</td>`;const idx=a*2+b;h+=`<td class="kmcell ${vals[idx]?'v1':'v0'}" style="font-size:14px">${vals[idx]}</td>`;if(b===1)h+='</tr>';});
+  }else if(n===3){
+    h+=`<tr><td class="kmh">AB\C</td><td class="kmh">0</td><td class="kmh">1</td></tr>`;
+    G4.forEach(r=>{const a=(r>>1)&1,b=r&1;h+=`<tr><td class="kmh">${a}${b}</td>`;[0,1].forEach(c=>{const idx=a*4+b*2+c;h+=`<td class="kmcell ${vals[idx]?'v1':'v0'}">${vals[idx]}</td>`;});h+='</tr>';});
+  }else{
+    h+=`<tr><td class="kmh">AB\CD</td>${G4.map(c=>`<td class="kmh">${c.toString(2).padStart(2,'0')}</td>`).join('')}</tr>`;
+    G4.forEach(r=>{h+=`<tr><td class="kmh">${r.toString(2).padStart(2,'0')}</td>`;G4.forEach(c=>{const idx=r*4+c;h+=`<td class="kmcell ${vals[idx]?'v1':'v0'}">${vals[idx]}</td>`;});h+='</tr>';});
+  }
+  h+='</table></div>';
+  document.getElementById(cid).innerHTML=h;
+}
+
+function shBT(tab,btn){
+  ['btt','bkm','bcr'].forEach(id=>document.getElementById(id).style.display='none');
+  document.querySelectorAll('#bres .cb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('b'+tab).style.display='block';btn.classList.add('on');
+  if(tab==='cr')drawCir();
+}
+
+// CIRCUIT
+let NID=0;
+function buildCircuit(){NID=0;CNODES=[];CWIRES=[];if(!BAST)return;bNode(BAST,null);layCircuit();drawCir();}
+
+function bNode(ast,par){
+  if(!ast)return null;
+  const id=NID++;const node={id,tp:ast.tp,nm:ast.nm||'',val:0,x:0,y:0,w:68,h:42,inputs:[],par};
+  CNODES.push(node);
+  if(ast.tp==='VAR'){node.lbl=ast.nm;}
+  else if(ast.tp==='NOT'){node.lbl='NOT';const c=bNode(ast.c,id);if(c!==null){node.inputs.push(c);CWIRES.push({f:c,t:id});}}
+  else{node.lbl=ast.tp;const l=bNode(ast.l,id),r=bNode(ast.r,id);if(l!==null){node.inputs.push(l);CWIRES.push({f:l,t:id});}if(r!==null){node.inputs.push(r);CWIRES.push({f:r,t:id});}}
+  return id;
+}
+
+function layCircuit(){
+  const dep={};
+  function cD(id){if(dep[id]!==undefined)return dep[id];const n=CNODES.find(x=>x.id===id);if(!n)return 0;if(!n.inputs.length){dep[id]=0;return 0;}const d=Math.max(...n.inputs.map(cD))+1;dep[id]=d;return d;}
+  CNODES.forEach(n=>cD(n.id));
+  const maxD=Math.max(...Object.values(dep));
+  const byD={};CNODES.forEach(n=>{const d=dep[n.id]??0;if(!byD[d])byD[d]=[];byD[d].push(n);});
+  const cW=860,cH=480,colW=130,padX=70,padY=50;
+  CNODES.forEach(n=>n.x=n.y=0);
+  Object.entries(byD).forEach(([d,nodes])=>{
+    nodes.forEach((n,i)=>{
+      n.x=padX+parseInt(d)*colW;
+      const sp=(cH-padY*2)/Math.max(nodes.length,1);
+      n.y=padY+i*sp+(nodes.length===1?(cH-padY*2)/2:sp/2);
+    });
+  });
+  const cv=document.getElementById('cc');if(cv){cv.width=Math.max(860,(maxD+2)*colW+padX*2);cv.height=Math.max(480,CNODES.length*65+padY*2);}
+}
+
+function compVals(){
+  const order=[];const vis=new Set();
+  function dfs(id){if(vis.has(id))return;vis.add(id);const n=CNODES.find(x=>x.id===id);if(!n)return;n.inputs.forEach(dfs);order.push(id);}
+  CNODES.forEach(n=>dfs(n.id));
+  order.forEach(id=>{
+    const n=CNODES.find(x=>x.id===id);if(!n)return;
+    if(n.tp==='VAR'){n.val=BVALS[n.nm]??0;return;}
+    const iv=n.inputs.map(iid=>CNODES.find(x=>x.id===iid)?.val??0);
+    switch(n.tp){case'NOT':n.val=iv[0]?0:1;break;case'AND':n.val=iv.reduce((a,b)=>a&b,1);break;case'OR':n.val=iv.reduce((a,b)=>a|b,0);break;case'XOR':n.val=iv.reduce((a,b)=>a^b);break;case'NAND':n.val=(iv.reduce((a,b)=>a&b,1))?0:1;break;case'NOR':n.val=(iv.reduce((a,b)=>a|b,0))?0:1;break;}
+  });
+}
+
+const gColors={VAR:'#00e5ff',AND:'#00e5ff',OR:'#00ff87',NOT:'#f59e0b',NAND:'#ff6b35',NOR:'#7c3aed',XOR:'#00e5ff'};
+
+function drawCir(){
+  const cv=document.getElementById('cc');if(!cv)return;
+  const ctx=cv.getContext('2d');
+  compVals();
+  ctx.fillStyle='#020810';ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.save();ctx.translate(CX,CY);ctx.scale(CS,CS);
+  // grid
+  ctx.strokeStyle='rgba(0,229,255,0.04)';ctx.lineWidth=1;
+  for(let x=0;x<cv.width*2;x+=50){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,cv.height*2);ctx.stroke();}
+  for(let y=0;y<cv.height*2;y+=50){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(cv.width*2,y);ctx.stroke();}
+  // wires
+  CWIRES.forEach(w=>{
+    const f=CNODES.find(n=>n.id===w.f),t=CNODES.find(n=>n.id===w.t);if(!f||!t)return;
+    const fx=f.x+f.w,fy=f.y+f.h/2,tx=t.x,ty=t.y+t.h/2+t.inputs.indexOf(w.f)*10-5;
+    const hi=f.val===1;
+    ctx.strokeStyle=hi?'rgba(0,255,135,0.7)':'rgba(255,255,255,0.14)';
+    ctx.lineWidth=hi?2.5:1.5;
+    ctx.beginPath();ctx.moveTo(fx,fy);const mx=(fx+tx)/2;ctx.bezierCurveTo(mx,fy,mx,ty,tx,ty);
+    if(hi){ctx.shadowColor='rgba(0,255,135,0.4)';ctx.shadowBlur=5;}
+    ctx.stroke();ctx.shadowBlur=0;
+  });
+  // nodes
+  CNODES.forEach(n=>{
+    const col=gColors[n.tp]||'#00e5ff';const hi=n.val===1;
+    ctx.fillStyle=hi?`rgba(${n.tp==='OR'?'0,255,135':'0,229,255'},.13)`:'rgba(6,15,34,.9)';
+    ctx.strokeStyle=hi?col:'rgba(255,255,255,0.18)';ctx.lineWidth=hi?2:1.5;
+    if(hi){ctx.shadowColor=col;ctx.shadowBlur=9;}else ctx.shadowBlur=0;
+    ctx.beginPath();
+    if(n.tp==='VAR')ctx.rect(n.x,n.y,n.w,n.h);
+    else{ctx.moveTo(n.x,n.y);ctx.lineTo(n.x+n.w*.6,n.y);ctx.quadraticCurveTo(n.x+n.w,n.y,n.x+n.w,n.y+n.h/2);ctx.quadraticCurveTo(n.x+n.w,n.y+n.h,n.x+n.w*.6,n.y+n.h);ctx.lineTo(n.x,n.y+n.h);ctx.closePath();}
+    ctx.fill();ctx.stroke();ctx.shadowBlur=0;
+    // NOT bubble
+    if(['NOT','NAND','NOR'].includes(n.tp)){ctx.beginPath();ctx.arc(n.x+n.w+5,n.y+n.h/2,4,0,Math.PI*2);ctx.fillStyle=hi?col:'rgba(6,15,34,.9)';ctx.fill();ctx.strokeStyle=hi?col:'rgba(255,255,255,0.25)';ctx.stroke();}
+    ctx.fillStyle=hi?col:'rgba(255,255,255,0.65)';
+    ctx.font=`bold 10px 'Orbitron',monospace`;ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(n.lbl||n.nm,n.x+n.w/2,n.y+n.h/2);
+    // value bubble
+    ctx.beginPath();ctx.arc(n.x+n.w+14,n.y+n.h/2,4,0,Math.PI*2);ctx.fillStyle=hi?'#00ff87':'rgba(255,255,255,0.14)';ctx.fill();
+  });
+  // output
+  const last=CNODES[CNODES.length-1];
+  if(last){
+    const ox=last.x+last.w+22,oy=last.y+last.h/2;
+    ctx.strokeStyle=last.val?'rgba(0,255,135,0.6)':'rgba(255,255,255,0.14)';ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(last.x+last.w,oy);ctx.lineTo(ox,oy);ctx.stroke();
+    ctx.fillStyle=last.val?'#00ff87':'rgba(255,255,255,0.28)';
+    ctx.font='bold 13px Orbitron';ctx.textAlign='left';ctx.textBaseline='middle';
+    ctx.fillText(`F = ${last.val}`,ox+16,oy);
+  }
+  ctx.restore();
+  if(BANIM)animParts(ctx);
+}
+
+let PARTS=[];
+function animParts(ctx){
+  if(!BANIM)return;
+  if(Math.random()<0.25){
+    CWIRES.forEach(w=>{
+      const f=CNODES.find(n=>n.id===w.f);if(!f||!f.val)return;
+      PARTS.push({f:w.f,t:w.t,p:0,sp:0.015+Math.random()*0.01});
+    });
+  }
+  PARTS=PARTS.filter(p=>p.p<=1);
+  ctx.save();ctx.translate(CX,CY);ctx.scale(CS,CS);
+  PARTS.forEach(pt=>{
+    pt.p+=pt.sp;
+    const f=CNODES.find(n=>n.id===pt.f),t=CNODES.find(n=>n.id===pt.t);if(!f||!t)return;
+    const fx=f.x+f.w,fy=f.y+f.h/2,tx=t.x,ty=t.y+t.h/2;
+    const mx=(fx+tx)/2,p=pt.p;
+    const x=Math.pow(1-p,3)*fx+3*Math.pow(1-p,2)*p*mx+3*(1-p)*p*p*mx+p*p*p*tx;
+    const y=Math.pow(1-p,3)*fy+3*Math.pow(1-p,2)*p*fy+3*(1-p)*p*p*ty+p*p*p*ty;
+    ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fillStyle=`rgba(0,229,255,${1-pt.p})`;ctx.shadowColor='#00e5ff';ctx.shadowBlur=8;ctx.fill();ctx.shadowBlur=0;
+  });
+  ctx.restore();
+  BRAF=requestAnimationFrame(()=>drawCir());
+}
+
+function togAnim(){BANIM=!BANIM;const b=document.getElementById('animb');b.textContent=BANIM?'⏹ إيقاف':'▶ تشغيل التيار المتحرك';b.classList.toggle('on',BANIM);if(BANIM)drawCir();}
+function zoomI(){CS=Math.min(CS*1.2,3);drawCir();}function zoomO(){CS=Math.max(CS/1.2,0.3);drawCir();}function resetZ(){CS=1;CX=0;CY=0;drawCir();}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  const cv=document.getElementById('cc');if(!cv)return;
+  cv.addEventListener('mousedown',e=>{CD=true;CDX=e.clientX-CX;CDY=e.clientY-CY;});
+  cv.addEventListener('mousemove',e=>{
+    if(CD){CX=e.clientX-CDX;CY=e.clientY-CDY;drawCir();}
+    const r=cv.getBoundingClientRect();
+    const mx=(e.clientX-r.left-CX)/CS,my=(e.clientY-r.top-CY)/CS;
+    const hit=CNODES.find(n=>mx>=n.x&&mx<=n.x+n.w&&my>=n.y&&my<=n.y+n.h);
+    const tip=document.getElementById('ctip');
+    if(hit){tip.style.display='block';tip.style.left=(e.clientX+12)+'px';tip.style.top=e.clientY+'px';tip.textContent=`${hit.lbl||hit.nm} = ${hit.val} (${hit.val?'HIGH':'LOW'})`;}
+    else tip.style.display='none';
+  });
+  cv.addEventListener('mouseup',()=>CD=false);cv.addEventListener('mouseleave',()=>{CD=false;document.getElementById('ctip').style.display='none';});
+  cv.addEventListener('wheel',e=>{e.preventDefault();CS=Math.min(Math.max(CS*(e.deltaY>0?.9:1.1),.3),3);drawCir();},{passive:false});
+});
+
+function buildIV(){
+  const row=document.getElementById('ivr');row.innerHTML='';
+  BVARS.forEach(v=>{
+    const div=document.createElement('div');
+    div.style.cssText='display:flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid rgba(0,229,255,0.18);border-radius:10px;cursor:pointer;transition:.18s';
+    const vDiv=document.createElement('div');vDiv.id='iv-'+v;
+    vDiv.style.cssText=`width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;cursor:pointer;transition:.18s;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.03);color:rgba(255,255,255,0.28)`;
+    vDiv.textContent=BVALS[v];
+    div.innerHTML=`<span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:rgba(255,255,255,0.6)">${v}</span>`;
+    div.appendChild(vDiv);
+    div.onclick=()=>{
+      BVALS[v]=BVALS[v]?0:1;vDiv.textContent=BVALS[v];
+      vDiv.style.background=BVALS[v]?'rgba(0,229,255,0.18)':'rgba(255,255,255,0.03)';
+      vDiv.style.borderColor=BVALS[v]?'rgba(0,229,255,0.5)':'rgba(255,255,255,0.12)';
+      vDiv.style.color=BVALS[v]?'var(--c)':'rgba(255,255,255,0.28)';
+      drawCir();
+    };
+    row.appendChild(div);
+  });
+}
+
+// ===== K-MAP =====
+let kmVals={},kmN=3;
+function initKM(){kmN=parseInt(document.getElementById('kmv').value);kmVals={};rkm();}
+function rkm(){
+  const G=[0,1,3,2];const vars=['A','B','C','D'].slice(0,kmN);const area=document.getElementById('kma');
+  let h='';
+  if(kmN===2){
+    h=`<table style="border-collapse:collapse"><tr><td class="kmh"></td><td class="kmh">B=0</td><td class="kmh">B=1</td></tr>`;
+    G.slice(0,2).forEach(r=>{h+=`<tr><td class="kmh">A=${r}</td>`;G.slice(0,2).forEach(c=>{const i=r*2+c;const v=kmVals[i]??0;h+=`<td class="kmcell ${v===1?'v1':v===0?'v0':'vx'}" onclick="kmTog(${i})">${v===2?'X':v}</td>`;});h+='</tr>';});
+    h+='</table>';
+  }else if(kmN===3){
+    h=`<table style="border-collapse:collapse"><tr><td class="kmh">AB\C</td><td class="kmh">0</td><td class="kmh">1</td></tr>`;
+    G.forEach(r=>{const a=(r>>1)&1,b=r&1;h+=`<tr><td class="kmh">${a}${b}</td>`;[0,1].forEach(c=>{const i=a*4+b*2+c;const v=kmVals[i]??0;h+=`<td class="kmcell ${v===1?'v1':v===0?'v0':'vx'}" onclick="kmTog(${i})">${v===2?'X':v}</td>`;});h+='</tr>';});
+    h+='</table>';
+  }else{
+    h=`<table style="border-collapse:collapse"><tr><td class="kmh">AB\CD</td>${G.map(c=>`<td class="kmh">${c.toString(2).padStart(2,'0')}</td>`).join('')}</tr>`;
+    G.forEach(r=>{h+=`<tr><td class="kmh">${r.toString(2).padStart(2,'0')}</td>`;G.forEach(c=>{const i=r*4+c;const v=kmVals[i]??0;h+=`<td class="kmcell ${v===1?'v1':v===0?'v0':'vx'}" onclick="kmTog(${i})">${v===2?'X':v}</td>`;});h+='</tr>';});
+    h+='</table>';
+  }
+  area.innerHTML=h;autoKM();
+}
+function kmTog(idx){const v=kmVals[idx]??0;kmVals[idx]=(v+1)%3;rkm();}
+function kmAll(v){const t=1<<kmN;for(let i=0;i<t;i++)kmVals[i]=v;rkm();}
+function kmClear(){kmVals={};rkm();}
+function autoKM(){
+  const n=kmN,t=1<<n;const ones=[];for(let i=0;i<t;i++)if((kmVals[i]??0)>=1)ones.push(i);
+  if(!ones.length){document.getElementById('kmres').innerHTML='<div class="kmres">F = 0</div>';return;}
+  if(ones.length===t){document.getElementById('kmres').innerHTML='<div class="kmres">F = 1</div>';return;}
+  const vars=['A','B','C','D'].slice(0,n);
+  const minterms=ones.filter(i=>(kmVals[i]??0)===1);
+  const terms=minterms.map(i=>{const bits=[];for(let j=n-1;j>=0;j--)bits.unshift((i>>j)&1);return bits.map((b,j)=>b?vars[j]:vars[j]+"'").join('');});
+  const sop=terms.join(' + ')||'0';
+  document.getElementById('kmres').innerHTML=`<div class="kmres">F = ${sop}</div><div style="font-size:11px;color:rgba(255,255,255,0.35);margin-top:5px">Σm(${minterms.join(',')})${ones.filter(i=>(kmVals[i]??0)===2).length?` + d(${ones.filter(i=>(kmVals[i]??0)===2).join(',')})`:''}</div>`;
+}
+initKM();
+
+// ===== ENCODER/DECODER =====
+let CDVals={},CDCfg=null;
+const CDCfgs={
+  d24:{name:'Decoder 2-to-4',ins:['A','B'],outs:['Y0','Y1','Y2','Y3'],desc:'2 مدخلات → 4 مخارج. واحد فقط مفعّل.',
+    comp:v=>({Y0:(1-v.A)*(1-v.B),Y1:(1-v.A)*v.B,Y2:v.A*(1-v.B),Y3:v.A*v.B}),
+    expl:v=>`A=${v.A} B=${v.B} → Y${v.A*2+v.B}=1 (المخرج المفعّل)\nالمعادلات: Y₀=A'B' | Y₁=A'B | Y₂=AB' | Y₃=AB`},
+  d38:{name:'Decoder 3-to-8',ins:['A','B','C'],outs:['Y0','Y1','Y2','Y3','Y4','Y5','Y6','Y7'],desc:'3 مدخلات → 8 مخارج.',
+    comp:v=>{const idx=v.A*4+v.B*2+v.C;const o={};for(let i=0;i<8;i++)o['Y'+i]=i===idx?1:0;return o;},
+    expl:v=>`A=${v.A} B=${v.B} C=${v.C} → Y${v.A*4+v.B*2+v.C}=1`},
+  e42:{name:'Encoder 4-to-2',ins:['I0','I1','I2','I3'],outs:['Y1','Y0'],desc:'4 مدخلات → 2 خرج ثنائي.',
+    comp:v=>{const idx=[v.I3,v.I2,v.I1,v.I0].findIndex(x=>x===1);const n=idx>=0?3-idx:0;return{Y1:(n>>1)&1,Y0:n&1};},
+    expl:v=>{const idx=[v.I3,v.I2,v.I1,v.I0].findIndex(x=>x===1);return idx>=0?`I${3-idx}=1 → الخرج البثنائي = ${3-idx} = ${(3-idx).toString(2).padStart(2,'0')}₂`:'لا مدخل نشط';}},
+  e83:{name:'Encoder 8-to-3',ins:['I0','I1','I2','I3','I4','I5','I6','I7'],outs:['Y2','Y1','Y0'],desc:'8 مدخلات → 3 خرج ثنائي.',
+    comp:v=>{const ks=['I7','I6','I5','I4','I3','I2','I1','I0'];const idx=ks.findIndex(k=>v[k]===1);const n=idx>=0?7-idx:0;return{Y2:(n>>2)&1,Y1:(n>>1)&1,Y0:n&1};},
+    expl:v=>{const ks=['I7','I6','I5','I4','I3','I2','I1','I0'];const idx=ks.findIndex(k=>v[k]===1);return idx>=0?`I${7-idx}=1 → Y2Y1Y0 = ${(7-idx).toString(2).padStart(3,'0')}₂`:'لا مدخل نشط';}},
+  m41:{name:'MUX 4-to-1',ins:['D0','D1','D2','D3','S0','S1'],outs:['Y'],desc:'4 بيانات + 2 تحديد → 1 خرج.',
+    comp:v=>{return{Y:v['D'+(v.S1*2+v.S0)]??0};},
+    expl:v=>`S1=${v.S1} S0=${v.S0} → يختار D${v.S1*2+v.S0}=${v['D'+(v.S1*2+v.S0)]??0}`}
+};
+
+function initCD(){
+  const tp=document.getElementById('cdt').value;CDCfg=CDCfgs[tp];if(!CDCfg)return;
+  CDCfg.ins.forEach(k=>{CDVals[k]=CDVals[k]??0;});
+  document.getElementById('cddesc').textContent=CDCfg.desc;
+  rCD();
+}
+
+function rCD(){
+  const cfg=CDCfg;if(!cfg)return;
+  const ov=cfg.comp(CDVals);
+  document.getElementById('cdin').innerHTML=cfg.ins.map(k=>`<div class="iopin"><span class="pinl">${k}</span><div class="pinv ${CDVals[k]?'hi':'lo'}" onclick="tcdi('${k}')">${CDVals[k]}</div></div>`).join('');
+  document.getElementById('cdout').innerHTML=cfg.outs.map(k=>`<div class="iopin"><span class="pinl">${k}</span><div class="pinv ${ov[k]?'ohi':'olo'}">${ov[k]}</div></div>`).join('');
+  document.getElementById('cdexpl').innerHTML='💡 '+cfg.expl(CDVals).replace(/\n/g,'<br>');
+  drawCD(ov);
+}
+
+function tcdi(k){CDVals[k]=CDVals[k]?0:1;rCD();}
+
+function drawCD(ov){
+  const svg=document.getElementById('cdsvg');const cfg=CDCfg;if(!cfg)return;
+  const W=svg.clientWidth||600,H=250,ni=cfg.ins.length,no=cfg.outs.length;
+  const bW=100,bH=Math.max(ni,no)*26+24;const bX=(W-bW)/2,bY=(H-bH)/2;
+  svg.innerHTML='<defs><filter id="gf"><feGaussianBlur stdDeviation="2.5" result="c"/><feMerge><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+  svg.innerHTML+=`<rect x="${bX}" y="${bY}" width="${bW}" height="${bH}" fill="rgba(124,58,237,0.1)" stroke="rgba(124,58,237,0.5)" stroke-width="2" rx="7"/>
+  <text x="${bX+bW/2}" y="${bY+16}" text-anchor="middle" fill="#7c3aed" font-family="Orbitron" font-size="9" font-weight="700">${cfg.name}</text>`;
+  cfg.ins.forEach((k,i)=>{
+    const iy=bY+24+i*((bH-24)/Math.max(ni,1));const hi=CDVals[k]===1;
+    svg.innerHTML+=`<line x1="50" y1="${iy}" x2="${bX}" y2="${iy}" stroke="${hi?'rgba(0,229,255,0.7)':'rgba(255,255,255,0.14)'}" stroke-width="${hi?2:1}"/>
+    <text x="48" y="${iy+4}" text-anchor="end" fill="${hi?'#00e5ff':'rgba(255,255,255,0.3)'}" font-family="JetBrains Mono" font-size="10">${k}=${CDVals[k]}</text>`;
+    if(hi)svg.innerHTML+=`<circle r="4" fill="#00e5ff" opacity="0.8" filter="url(#gf)"><animateMotion path="M50,${iy} L${bX},${iy}" dur="0.4s" repeatCount="indefinite"/></circle>`;
+  });
+  cfg.outs.forEach((k,i)=>{
+    const oy=bY+24+i*((bH-24)/Math.max(no,1));const hi=ov[k]===1;
+    svg.innerHTML+=`<line x1="${bX+bW}" y1="${oy}" x2="${W-50}" y2="${oy}" stroke="${hi?'rgba(0,255,135,0.7)':'rgba(255,255,255,0.14)'}" stroke-width="${hi?2:1}"/>
+    <text x="${W-48}" y="${oy+4}" text-anchor="start" fill="${hi?'#00ff87':'rgba(255,255,255,0.3)'}" font-family="JetBrains Mono" font-size="10">${k}=${ov[k]}</text>`;
+    if(hi)svg.innerHTML+=`<circle r="4" fill="#00ff87" opacity="0.8" filter="url(#gf)"><animateMotion path="M${bX+bW},${oy} L${W-50},${oy}" dur="0.4s" repeatCount="indefinite"/></circle>`;
+  });
+}
+initCD();
+
+// ===== GATE SIMULATOR =====
+let SA=0,SB=0,SGATE='AND',SRUN=false;
+const SFM={AND:'Y = A · B',OR:'Y = A + B',NOT:"Y = A'",NAND:"Y = (A·B)'",NOR:"Y = (A+B)'",XOR:'Y = A ⊕ B',XNOR:'Y = A ⊙ B'};
+const SPT={AND:'M0,0 L55,0 Q85,0 85,30 Q85,60 55,60 L0,60 Z',OR:'M5,0 Q28,0 65,30 Q28,60 5,60 Q33,45 33,30 Q33,15 5,0 Z',NOT:'M0,0 L72,30 L0,60 Z',NAND:'M0,0 L50,0 Q82,0 82,30 Q82,60 50,60 L0,60 Z',NOR:'M5,0 Q28,0 62,30 Q28,60 5,60 Q33,45 33,30 Q33,15 5,0 Z',XOR:'M12,0 Q35,0 68,30 Q35,60 12,60 Q40,45 40,30 Q40,15 12,0 Z',XNOR:'M12,0 Q35,0 65,30 Q35,60 12,60 Q40,45 40,30 Q40,15 12,0 Z'};
+
+function buildTTG(){
+  const rows=SGATE==='NOT'?2:4;
+  let h='<thead><tr><th>A</th>'+(SGATE!=='NOT'?'<th>B</th>':'')+'<th>Y</th></tr></thead><tbody>';
+  for(let i=0;i<rows;i++){
+    const a=SGATE==='NOT'?i:(i>>1)&1,b=i&1;
+    let o=0;switch(SGATE){case'AND':o=a&b;break;case'OR':o=a|b;break;case'NOT':o=a?0:1;break;case'NAND':o=(a&b)?0:1;break;case'NOR':o=(a|b)?0:1;break;case'XOR':o=a^b;break;case'XNOR':o=(a^b)?0:1;break;}
+    h+=`<tr><td class="${a?'thi':'tlo'}">${a}</td>${SGATE!=='NOT'?`<td class="${b?'thi':'tlo'}">${b}</td>`:''}<td class="${o?'thi':'tlo'}" style="font-weight:700">${o}</td></tr>`;
+  }
+  h+='</tbody>';document.getElementById('gTT').innerHTML=h;
+}
+
+function SG(g,btn){SGATE=g;document.querySelectorAll('.gb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');document.getElementById('sFm').textContent=SFM[g];document.getElementById('gLb').textContent=g;document.getElementById('gP').setAttribute('d',SPT[g]||SPT.AND);document.getElementById('rB').style.display=g==='NOT'?'none':'flex';sStop();sCmp();buildTTG();}
+function fSim(i){if(i==='A'){SA=SA?0:1;document.getElementById('tA').classList.toggle('on',SA===1);}else{SB=SB?0:1;document.getElementById('tB').classList.toggle('on',SB===1);}document.getElementById('tA2').textContent='A='+SA;document.getElementById('tB2').textContent='B='+SB;sCmp();if(SRUN)sAnim();}
+function sCmp(){let o=0;switch(SGATE){case'AND':o=SA&SB;break;case'OR':o=SA|SB;break;case'NOT':o=SA?0:1;break;case'NAND':o=(SA&SB)?0:1;break;case'NOR':o=(SA|SB)?0:1;break;case'XOR':o=SA^SB;break;case'XNOR':o=(SA^SB)?0:1;break;}
+  const el=document.getElementById('sOut');el.textContent=o;el.className='onum '+(o?'hi':'lo');
+  document.getElementById('sOL').textContent=o?'HIGH — منطق 1':'LOW — منطق 0';
+  document.getElementById('oV').textContent=o;document.getElementById('oV').setAttribute('fill',o?'#00ff87':'rgba(255,255,255,0.14)');
+  document.getElementById('wA').setAttribute('stroke',SA?'rgba(0,229,255,0.7)':'rgba(0,229,255,0.18)');
+  document.getElementById('wB').setAttribute('stroke',SB?'rgba(0,229,255,0.7)':'rgba(0,229,255,0.18)');
+  document.getElementById('wO').setAttribute('stroke',o?'rgba(0,255,135,0.7)':'rgba(0,255,135,0.14)');
+  document.getElementById('nA').setAttribute('fill',SA?'rgba(0,229,255,0.2)':'rgba(0,229,255,0.05)');
+  document.getElementById('nB').setAttribute('fill',SB?'rgba(0,229,255,0.2)':'rgba(0,229,255,0.05)');
+  return o;
+}
+function sAnim(){const o=sCmp();
+  const sh=(id,v)=>{const e=document.getElementById(id);e.setAttribute('opacity',v?1:0);if(v)e.querySelector('animateMotion')?.beginElement();};
+  sh('pA',SA);sh('pA2e',SA);sh('pB',SB&&SGATE!=='NOT');sh('pB2e',SB&&SGATE!=='NOT');sh('pO',!!o);sh('pO2e',!!o);}
+function sRun(){SRUN=true;sAnim();document.getElementById('sRb').textContent='⏹ إيقاف';document.getElementById('sRb').onclick=sStop;}
+function sStop(){SRUN=false;['pA','pA2e','pB','pB2e','pO','pO2e'].forEach(id=>document.getElementById(id).setAttribute('opacity',0));document.getElementById('sRb').textContent='▶ تشغيل التيار المتحرك';document.getElementById('sRb').onclick=sRun;}
+buildTTG();
+
+// ===== RESISTOR CALC =====
+const rcol={'0':'#111','1':'#5c2200','2':'#c00','3':'#e05000','4':'#c8a000','5':'#166600','6':'#0033cc','7':'#550099','8':'#555','9':'#bbb'};
+const mcol={'1':'#111','10':'#5c2200','100':'#c00','1000':'#e05000','10000':'#c8a000','100000':'#166600','1000000':'#0033cc','0.1':'#ccc','0.01':'#d4af37'};
+function cR(){
+  const [v1,c1]=document.getElementById('r1').value.split(',');
+  const [v2,c2]=document.getElementById('r2').value.split(',');
+  const [m,cm]=document.getElementById('r3').value.split(',');
+  const [tol,ct]=document.getElementById('r4').value.split(',');
+  const val=(parseInt(v1)*10+parseInt(v2))*parseFloat(m);
+  const disp=val>=1e6?(val/1e6).toFixed(2)+' MΩ':val>=1e3?(val/1e3).toFixed(2)+' kΩ':val+' Ω';
+  document.getElementById('rval').textContent=disp;
+  document.getElementById('rtol').textContent='التفاوت: '+tol;
+  document.getElementById('rb1').style.background=rcol[v1]||'#333';
+  document.getElementById('rb2').style.background=rcol[v2]||'#333';
+  document.getElementById('rb3').style.background=mcol[m]||'#333';
+  document.getElementById('rb4').style.background=ct||'#555';
+}
+cR();
+
+// ===== EXAM =====
+const QDB={
+  e:[
+    {q:'ما أساس النظام الثنائي؟',o:['2','8','10','16'],a:0,ex:'الثنائي أساسه 2 — يستخدم 0 و1 فقط'},
+    {q:'(1010)₂ بالعشري يساوي؟',o:['8','10','12','14'],a:1,ex:'1×8+0×4+1×2+0×1 = 10'},
+    {q:'ما تمثيل 13 ثنائياً؟',o:['1011','1101','1001','1111'],a:1,ex:'13=8+4+1 → 1101'},
+    {q:'رمز Gray يتميز بأن:',o:['كل البتات تتغير','بتة واحدة تتغير بين قيمتين','الأرقام موزونة','أساسه 3'],a:1,ex:'Gray: بتة واحدة فقط تتغير بين قيمتين متتاليتين'},
+    {q:'(FF)₁₆ بالعشري:',o:['240','255','256','250'],a:1,ex:'15×16+15=255'},
+    {q:'كم قيمة تمثل 4 بتات؟',o:['8','16','32','4'],a:1,ex:'2⁴=16 قيمة'},
+    {q:'Excess-3 للرقم 5:',o:['0101','1000','0110','0100'],a:1,ex:'5(BCD=0101)+0011=1000'},
+  ],
+  m:[
+    {q:'خرج AND: A=1, B=0',o:['0','1','غير محدد','1 دائماً'],a:0,ex:'AND=1 فقط إذا كلا المدخلين 1'},
+    {q:'البوابة العالمية هي:',o:['AND','OR','NAND','XOR'],a:2,ex:'NAND تبني أي دائرة منطقية وحدها'},
+    {q:'XOR: A=1, B=1 → Y=؟',o:['0','1','2','X'],a:0,ex:'XOR=0 عند تساوي المدخلين'},
+    {q:"(A+B)' =؟",o:["A'B'","A'+B'","AB","A+B"],a:0,ex:"دي مورغان: (A+B)'=A'B'"},
+    {q:'A+ĀB =؟',o:['A','A+B','AB','B'],a:1,ex:'A+ĀB=A+B (قانون التبسيط)'},
+    {q:'XNOR: A=0, B=0 → Y=؟',o:['0','1','X','غير محدد'],a:1,ex:'XNOR=1 عند تساوي المدخلين'},
+    {q:'جدول حقيقة 3 متغيرات له:',o:['6 صفوف','8 صفوف','4 صفوف','16 صفاً'],a:1,ex:'2³=8 صفوف'},
+  ],
+  h:[
+    {q:'H.A: S=؟',o:['AB','A+B','A⊕B','A⊙B'],a:2,ex:'S=A⊕B (XOR) والحمل C=AB'},
+    {q:'F=Σ(0,1,2,3) بـ K-Map متغيرين:',o:['AB','A+B','1','0'],a:2,ex:'جميع المينتيرم=1 → F=1'},
+    {q:'Decoder 2×4: Y₃=؟',o:["A'B'","A'B","AB'","AB"],a:3,ex:'Y₃=AB (مفعّل عند A=1,B=1)'},
+    {q:"F=AB+ĀB=؟",o:["A","B","A⊕B","AB"],a:1,ex:"F=B(A+Ā)=B"},
+    {q:'Encoder 4-to-2 عند I₂=1:',o:['Y=00','Y=01','Y=10','Y=11'],a:2,ex:'I₂→ 2=(10)₂'},
+    {q:'ترتيب صفوف K-Map:',o:['00,01,10,11','00,01,11,10','00,10,01,11','01,10,00,11'],a:1,ex:'ترتيب Gray: 00,01,11,10'},
+  ],
+  x:[
+    {q:"F=A+AB=؟",o:["AB","A+B","A","B"],a:2,ex:"A+AB=A (امتصاص)"},
+    {q:'مجموعة 8 خلايا في K-Map تُزيل:',o:['1 متغير','2 متغير','3 متغيرات','4 متغيرات'],a:2,ex:'2³=8 → تُزيل 3 متغيرات'},
+    {q:'جامع 4-بت يحتاج:',o:['2 FA','4 FA','4 HA','2HA+2FA'],a:1,ex:'4 Full Adders (ripple carry)'},
+    {q:'المقارن يستخدم XOR لأن:',o:['يعطي 1 دائماً','XOR=0 عند تساوي المدخلين','XOR=1 عند التساوي','لا علاقة'],a:1,ex:'XOR=0 عند A=B → للمساواة'},
+    {q:"F=A'B'C'+A'BC+AB'C'+ABC=؟",o:["A'C'+BC","A+B","AC'+B'C","A'B+AB'"],a:0,ex:"بالـ K-Map: مجموعتا A'C' وBC"},
+  ]
+};
+let ES={d:'e',qi:0,sc:0,qs:[],ans:false,tm:null,tl:30};
+function startE(d){ES.d=d;ES.qi=0;ES.sc=0;ES.qs=[...QDB[d]].sort(()=>Math.random()-.5).slice(0,6);document.getElementById('eS').style.display='none';document.getElementById('eA').style.display='block';document.getElementById('eR').classList.remove('on');loadQ();}
+function loadQ(){const q=ES.qs[ES.qi],tot=ES.qs.length;ES.ans=false;document.getElementById('qI').textContent=`سؤال ${ES.qi+1} من ${tot}`;document.getElementById('pB').style.width=Math.round(((ES.qi+1)/tot)*100)+'%';document.getElementById('qT').textContent=q.q;document.getElementById('qEx').className='expl';document.getElementById('nxB').className='nxb';const tm={e:30,m:45,h:60,x:90};ES.tl=tm[ES.d];clearInterval(ES.tm);const te=document.getElementById('tEl');te.className='tim';ES.tm=setInterval(()=>{ES.tl--;te.textContent='⏱ '+ES.tl;if(ES.tl<=8)te.className='tim urg';if(ES.tl<=0){clearInterval(ES.tm);if(!ES.ans)revA(-1);}},1000);const ob=document.getElementById('qO');ob.innerHTML='';q.o.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>revA(i);ob.appendChild(b);});}
+function revA(sel){if(ES.ans)return;ES.ans=true;clearInterval(ES.tm);const q=ES.qs[ES.qi];if(sel===q.a)ES.sc++;document.querySelectorAll('.opt').forEach((b,i)=>{if(i===q.a)b.classList.add('cor');else if(i===sel)b.classList.add('wrg');b.disabled=true;});document.getElementById('qEx').textContent='💡 '+q.ex;document.getElementById('qEx').className='expl on';document.getElementById('nxB').className='nxb on';}
+function nextQ(){ES.qi++;if(ES.qi>=ES.qs.length)showR();else loadQ();}
+function showR(){document.getElementById('eA').style.display='none';document.getElementById('eR').classList.add('on');const s=ES.sc,t=ES.qs.length;document.getElementById('rBig').textContent=s+'/'+t;const p=s/t;document.getElementById('rMsg').textContent=p>=.85?'ممتاز! تفوق حقيقي 🎉':p>=.65?'جيد جداً 👍':'راجع الملزمة مجدداً 📚';}
+function resetE(){document.getElementById('eS').style.display='block';document.getElementById('eA').style.display='none';document.getElementById('eR').classList.remove('on');}
+
+// ===== AI CHAT =====
+let CH=[];
+async function sMsg(){const el=document.getElementById('cIn');const t=el.value.trim();if(!t)return;el.value='';addM('u',t);CH.push({role:'user',content:t});document.getElementById('snB').disabled=true;const tid=addT();
+try{const r=await fetch('/.netlify/functions/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:CH,subject:'الدوائر المنطقية Digital Logic وأنظمة الأعداد'})});const d=await r.json();const rep=d.content||'حدث خطأ';rmT(tid);addM('a',rep);CH.push({role:'assistant',content:rep});}catch{rmT(tid);addM('a','⚠️ خطأ في الاتصال. تأكد من إعداد GROQ_API_KEY في Netlify.');}
+document.getElementById('snB').disabled=false;}
+function sSug(btn){document.getElementById('cIn').value=btn.textContent;sMsg();}
+function addM(r,t){const d=document.getElementById('msgs');const div=document.createElement('div');div.className='msg '+r;div.innerHTML=`<div class="mm">${r==='u'?'👤 أنت':'🤖 AI'}</div><div class="bub">${t.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<b>$1</b>')}</div>`;d.appendChild(div);d.scrollTop=d.scrollHeight;}
+function addT(){const d=document.getElementById('msgs');const div=document.createElement('div');div.className='msg a';const id='t'+Date.now();div.id=id;div.innerHTML='<div class="mm">🤖 يفكر...</div><div class="bub"><div class="tds"><span class="td"></span><span class="td"></span><span class="td"></span></div></div>';d.appendChild(div);d.scrollTop=d.scrollHeight;return id;}
+function rmT(id){const e=document.getElementById(id);if(e)e.remove();}
+function clrC(){CH=[];document.getElementById('msgs').innerHTML='<div class="msg a"><div class="mm">🤖 AI</div><div class="bub">تم المسح. ما سؤالك؟</div></div>';}
+</script>
+</body>
+</html>
